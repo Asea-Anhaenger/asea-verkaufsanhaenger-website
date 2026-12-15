@@ -85,14 +85,14 @@ const copy = {
   ],
   tutorialStep6Title: ["Position verändern", "Change the position", "Zmeňte polohu"],
   tutorialStep6Text: [
-    "Mit diesem Schieberegler kannst du die Position des Geräts verändern.",
-    "Use this slider to change the position of the appliance.",
-    "Pomocou tohto posuvníka môžete zmeniť polohu zariadenia.",
+    "Mit dem Schieberegler verschiebst du das Gerät in jeder Ansicht. Ziehst du in der 3D-Ansicht am Modell, drehst du den Anhänger.",
+    "Use the slider to move the appliance in any view. Drag the model in 3D to rotate the trailer.",
+    "Posuvníkom presuniete zariadenie v každom pohľade. V 3D pohľade otočíte príves ťahaním modelu.",
   ],
   tutorialStep6Hint: [
-    "Ungültige Positionen werden automatisch verhindert.",
-    "Invalid positions are prevented automatically.",
-    "Neplatným polohám sa automaticky zabráni.",
+    "Mit den Pfeilen oder der Zentimeterangabe stellst du die Position genau ein. Gesperrte Plätze bleiben blockiert.",
+    "Use the arrows or enter centimetres for precise positioning. Blocked positions stay unavailable.",
+    "Polohu spresníte šípkami alebo zadaním centimetrov. Blokované miesta zostanú nedostupné.",
   ],
   tutorialStep7Title: ["Alles im Überblick", "Everything at a glance", "Všetko prehľadne"],
   tutorialStep7Text: [
