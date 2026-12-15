@@ -9,13 +9,14 @@ import {
   PCFShadowMap,
   PlaneGeometry,
   PMREMGenerator,
+  RepeatWrapping,
   Scene,
   SRGBColorSpace,
   WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const STUDIO_BACKGROUND_BOTTOM = 0xe7e2d9;
+const STUDIO_HORIZON = "#b4c2c8";
 
 function createStudioBackgroundTexture() {
   const canvas = document.createElement("canvas");
@@ -28,10 +29,9 @@ function createStudioBackgroundTexture() {
   }
 
   const verticalGradient = context.createLinearGradient(0, 0, 0, canvas.height);
-  verticalGradient.addColorStop(0, "#f8f6f1");
-  verticalGradient.addColorStop(0.08, "#f3efe7");
-  verticalGradient.addColorStop(0.18, "#e7e2d9");
-  verticalGradient.addColorStop(1, "#e7e2d9");
+  verticalGradient.addColorStop(0, "#526875");
+  verticalGradient.addColorStop(0.32, "#94a7b0");
+  verticalGradient.addColorStop(0.55, STUDIO_HORIZON);
   context.fillStyle = verticalGradient;
   context.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -43,14 +43,33 @@ function createStudioBackgroundTexture() {
     canvas.height * 0.44,
     canvas.width * 0.58,
   );
-  lightSpot.addColorStop(0, "rgba(255, 253, 248, 0.2)");
-  lightSpot.addColorStop(0.48, "rgba(255, 253, 248, 0.08)");
-  lightSpot.addColorStop(1, "rgba(255, 253, 248, 0)");
+  lightSpot.addColorStop(0, "rgba(255, 255, 255, 0.38)");
+  lightSpot.addColorStop(1, "rgba(255, 255, 255, 0)");
   context.fillStyle = lightSpot;
   context.fillRect(0, 0, canvas.width, canvas.height);
 
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
+
+function createFloorTexture() {
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 256;
+  const context = tile.getContext("2d");
+  if (!context) throw new Error("Unable to create studio floor");
+
+  context.fillStyle = "#738792";
+  context.fillRect(0, 0, 256, 256);
+  context.fillStyle = "#8498a2";
+  context.fillRect(0, 0, 1, 256);
+  context.fillRect(0, 0, 256, 1);
+
+  const texture = new CanvasTexture(tile);
+  texture.colorSpace = SRGBColorSpace;
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.repeat.set(32, 32);
+  texture.anisotropy = 4;
   return texture;
 }
 
@@ -77,7 +96,7 @@ export function installStudioEnvironment(scene: Scene, renderer: WebGLRenderer) 
 
   const backgroundTexture = createStudioBackgroundTexture();
   scene.background = backgroundTexture;
-  scene.fog = new Fog(STUDIO_BACKGROUND_BOTTOM, 11, 28);
+  scene.fog = new Fog(STUDIO_HORIZON, 11, 16);
 
   const roomEnvironment = new RoomEnvironment();
   const pmremGenerator = new PMREMGenerator(renderer);
@@ -105,8 +124,9 @@ export function installStudioEnvironment(scene: Scene, renderer: WebGLRenderer) 
   rimLight.target = lightTarget;
   scene.add(rimLight);
 
+  const floorTexture = createFloorTexture();
   const floorMaterial = new MeshStandardMaterial({
-    color: 0xb8b0a2,
+    map: floorTexture,
     roughness: 0.9,
     metalness: 0,
   });
@@ -123,6 +143,7 @@ export function installStudioEnvironment(scene: Scene, renderer: WebGLRenderer) 
       scene.environment = null;
       scene.fog = null;
       floor.geometry.dispose();
+      floorTexture.dispose();
       floorMaterial.dispose();
       keyLight.shadow.dispose();
       environmentTarget.dispose();

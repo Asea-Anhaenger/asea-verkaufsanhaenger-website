@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { productById, products } from "./products";
 
 describe("configurator products", () => {
+  it("provides a WebP preview for every selectable product", () => {
+    for (const product of products.filter((item) => item.active)) {
+      const preview = readFileSync(`public/configurator-previews/${product.id}.webp`);
+      expect(preview.toString("ascii", 8, 12), product.id).toBe("WEBP");
+    }
+  });
+
   it("uses concise customer-facing names without dimensions or bundled accessories", () => {
     expect(productById.get("fryer")?.name[0]).toBe("Fritteuse");
     expect(productById.get("gas-griddle")?.name[0]).toBe("Gasbräter");

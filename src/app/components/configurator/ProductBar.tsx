@@ -109,7 +109,15 @@ export function ProductBar({ onProductClick, editing, worktopMaterial, onWorktop
                   onFocus={(event) => showInfo(event.currentTarget)}
                   onBlur={() => setHoverInfo(null)}
                 >
-                  <span className="asea-product-image-space" aria-hidden="true" />
+                  <span className="asea-product-image-space" aria-hidden="true">
+                    <img
+                      src={`/configurator-previews/${product.id}.webp`}
+                      alt=""
+                      width={380}
+                      height={200}
+                      draggable={false}
+                    />
+                  </span>
                   <span className="asea-product-name">{productName}</span>
                 </button>
               );
