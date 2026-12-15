@@ -214,6 +214,7 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
               selectedEquipmentId={selectedEquipmentId}
               equipmentState={equipmentState}
               onEquipmentSelect={handleEquipmentSelect}
+              onEquipmentRemove={handleEquipmentRemove}
               onFinish={() => {
                 setStarted(true);
                 setFinishModalOpen(true);

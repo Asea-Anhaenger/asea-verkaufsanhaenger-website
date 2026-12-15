@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from "lucide-react";
+import { Check, Trash2 } from "lucide-react";
 import { productById } from "./data/products";
 import type { EquipmentConfigurationState } from "./data/equipmentConfiguration";
 import { useConfiguratorCopy } from "./copy";
@@ -7,6 +7,7 @@ type EquipmentSidebarProps = {
   selectedEquipmentId: string | null;
   equipmentState: EquipmentConfigurationState;
   onEquipmentSelect: (equipmentId: string) => void;
+  onEquipmentRemove: (equipmentId: string) => void;
   onFinish: () => void;
 };
 
@@ -14,6 +15,7 @@ export function EquipmentSidebar({
   selectedEquipmentId,
   equipmentState,
   onEquipmentSelect,
+  onEquipmentRemove,
   onFinish,
 }: EquipmentSidebarProps) {
   const { text, name } = useConfiguratorCopy();
@@ -43,7 +45,15 @@ export function EquipmentSidebar({
               >
                 <img className="asea-equipment-preview" src={`/configurator-previews/${product.id}.webp`} alt="" />
                 <span className="asea-standard-name">{label}</span>
-                <ChevronRight size={14} className="asea-standard-chevron" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="asea-standard-remove"
+                title={text("removeEquipment")}
+                aria-label={`${text("deleteAction")}: ${label}`}
+                onClick={() => onEquipmentRemove(item.id)}
+              >
+                <Trash2 size={16} aria-hidden="true" />
               </button>
             </li>
           );

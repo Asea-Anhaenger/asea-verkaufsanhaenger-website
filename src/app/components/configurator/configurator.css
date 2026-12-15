@@ -394,10 +394,8 @@
 
 .asea-standard-list li {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 5px 2px;
+  align-items: stretch;
+  min-height: 52px;
   border-bottom: 1px solid #e4e6e0;
   color: #454942;
   font-size: 12px;
@@ -412,7 +410,8 @@
 }
 
 .asea-configurator .asea-standard-item-button {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   min-height: 42px;
   justify-content: flex-start;
   padding: 0;
@@ -441,10 +440,16 @@
   font-weight: 550;
 }
 
-.asea-standard-chevron {
-  flex: 0 0 auto;
-  margin-left: auto;
-  color: #a7aaa3;
+.asea-configurator .asea-standard-remove {
+  flex: 0 0 40px;
+  padding: 0;
+  color: #777b74;
+  background: transparent;
+}
+
+.asea-configurator .asea-standard-remove:is(:hover, :focus-visible) {
+  color: #963e35;
+  background: #fbefec;
 }
 
 .asea-sidebar-finish {
