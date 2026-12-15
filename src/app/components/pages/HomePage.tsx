@@ -198,7 +198,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
               <motion.div
                 key={category}
-                className="group glass rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 relative h-full flex flex-col"
+                className="group glass rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 relative h-full flex flex-col cursor-pointer"
+                role="link"
+                tabIndex={0}
+                aria-label={`${entry.translations[lang].name} ${t('home_model_learn_more')}`}
+                onClick={() => onNavigate('model-category', { category })}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onNavigate('model-category', { category });
+                  }
+                }}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -218,7 +228,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <p className="text-sm md:text-base text-[#77756f] mb-4 line-clamp-3 min-h-[4.5rem]">{entry.translations[lang].description}</p>
                   <Button
                     variant="outline"
-                    onClick={() => onNavigate('model-category', { category })}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onNavigate('model-category', { category });
+                    }}
                     className="group/btn border-[#b08a57]/50 text-[#2f2f2d] hover:bg-[#b08a57]/10 w-full sm:w-auto mt-auto"
                   >
                     {t('home_model_learn_more')}

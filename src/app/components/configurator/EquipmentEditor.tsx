@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight, Check, MoveHorizontal, RotateCcw, Trash2, X } from "lucide-react";
-import { useRef } from "react";
+import { ChevronLeft, ChevronRight, Check, RotateCcw, Trash2, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { useConfiguratorCopy } from "./copy";
 import { productById } from "./data/products";
 import { productDescriptions } from "./data/productDescriptions";
@@ -49,6 +49,7 @@ export function EquipmentEditor({
 }: EquipmentEditorProps) {
   const { text, name } = useConfiguratorCopy();
   const pendingRangeValue = useRef<number | null>(null);
+  const [draftDistance, setDraftDistance] = useState<string | null>(null);
   const placement = equipmentState.items.find((item) => item.id === selectedEquipmentId);
   if (!placement) return null;
 
@@ -66,7 +67,7 @@ export function EquipmentEditor({
   return (
     <section className="asea-equipment-editor" aria-label={text("editEquipment")} data-tour="product-editor">
       <div className="asea-editor-identity">
-        <MoveHorizontal size={18} aria-hidden="true" />
+        <img className="asea-equipment-preview" src={`/configurator-previews/${product.id}.webp`} alt="" />
         <div>
           <strong>{name(product.name)}</strong>
         </div>
@@ -132,7 +133,7 @@ export function EquipmentEditor({
             </button>
           </div>
         </>
-      ) : definition.placementType === "side" && (
+      ) : definition.placementType === "side" && definition.allowedSides.length > 1 && (
         <>
           <div className="asea-editor-field-label">{text("position")}</div>
           <div className="asea-editor-side" role="group" aria-label={text("position")}>
@@ -167,83 +168,79 @@ export function EquipmentEditor({
         </>
       )}
       {canMoveAlongSide && (
-        <>
-          <div className="asea-editor-field-label">{text("centerFromDoorSide")}</div>
-          <label className="asea-editor-slider" htmlFor="equipment-position" data-tour="position-slider">
-        <input
-          id="equipment-position"
-          type="range"
-          aria-label={text("centerFromDoorSide")}
-          dir="rtl"
-          min={doorSideCoordinateCm(definition.maxCenterCm)}
-          max={doorSideCoordinateCm(definition.minCenterCm)}
-          step={0.5}
-          value={doorSideCenterCm}
-          onChange={(event) => {
-            const nextValue = doorSideCoordinateCm(Number(event.target.value));
-            pendingRangeValue.current = nextValue;
-            onEquipmentCenterChange(placement.id, nextValue, false);
-          }}
-          onPointerUp={() => {
-            if (pendingRangeValue.current === null) return;
-            onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
-            pendingRangeValue.current = null;
-          }}
-          onKeyUp={() => {
-            if (pendingRangeValue.current === null) return;
-            onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
-            pendingRangeValue.current = null;
-          }}
-        />
-          </label>
+        <div className="asea-move-controls" data-tour="position-slider">
+          <div className="asea-editor-field-label">{text("moveEquipment")}</div>
           <div className="asea-centimeter-control">
-        <button
-          type="button"
-          title={text("moveLeft")}
-          aria-label={text("moveLeft")}
-          disabled={placement.centerCm <= definition.minCenterCm}
-          onClick={() => onEquipmentCenterChange(placement.id, placement.centerCm - 1)}
-        >
-          <ChevronLeft size={18} aria-hidden="true" />
-        </button>
-        <div>
-          <input
-            type="number"
-            min={doorSideCoordinateCm(definition.maxCenterCm)}
-            max={doorSideCoordinateCm(definition.minCenterCm)}
-            step={0.5}
-            value={doorSideCenterCm}
-            aria-label={text("centerFromDoorSide")}
-            onChange={(event) => {
-              const nextValue = doorSideCoordinateCm(Number(event.target.value));
-              pendingRangeValue.current = nextValue;
-              onEquipmentCenterChange(placement.id, nextValue, false);
-            }}
-            onBlur={() => {
-              if (pendingRangeValue.current === null) return;
-              onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
-              pendingRangeValue.current = null;
-            }}
-            onKeyDown={(event) => {
-              if (event.key !== "Enter" || pendingRangeValue.current === null) return;
-              onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
-              pendingRangeValue.current = null;
-              event.currentTarget.blur();
-            }}
-          />
-          <span>cm</span>
-        </div>
-        <button
-          type="button"
-          title={text("moveRight")}
-          aria-label={text("moveRight")}
-          disabled={placement.centerCm >= definition.maxCenterCm}
-          onClick={() => onEquipmentCenterChange(placement.id, placement.centerCm + 1)}
-        >
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
+            <button
+              type="button"
+              title={text("moveLeft")}
+              aria-label={text("moveLeft")}
+              disabled={placement.centerCm <= definition.minCenterCm}
+              onClick={() => onEquipmentCenterChange(placement.id, placement.centerCm - 1)}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <input
+              id="equipment-position"
+              type="range"
+              aria-label={text("centerFromDoorSide")}
+              dir="rtl"
+              min={doorSideCoordinateCm(definition.maxCenterCm)}
+              max={doorSideCoordinateCm(definition.minCenterCm)}
+              step={0.5}
+              value={doorSideCenterCm}
+              onChange={(event) => {
+                const nextValue = doorSideCoordinateCm(Number(event.target.value));
+                pendingRangeValue.current = nextValue;
+                onEquipmentCenterChange(placement.id, nextValue, false);
+              }}
+              onPointerUp={() => {
+                if (pendingRangeValue.current === null) return;
+                onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
+                pendingRangeValue.current = null;
+              }}
+              onKeyUp={() => {
+                if (pendingRangeValue.current === null) return;
+                onEquipmentCenterChange(placement.id, pendingRangeValue.current, true);
+                pendingRangeValue.current = null;
+              }}
+            />
+            <button
+              type="button"
+              title={text("moveRight")}
+              aria-label={text("moveRight")}
+              disabled={placement.centerCm >= definition.maxCenterCm}
+              onClick={() => onEquipmentCenterChange(placement.id, placement.centerCm + 1)}
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
           </div>
-        </>
+          <label className="asea-distance">
+            {text("doorDistance")}
+            <span>
+              <input
+                type="number"
+                min={doorSideCoordinateCm(definition.maxCenterCm)}
+                max={doorSideCoordinateCm(definition.minCenterCm)}
+                step={0.5}
+                value={draftDistance ?? doorSideCenterCm}
+                aria-label={text("centerFromDoorSide")}
+                onChange={(event) => setDraftDistance(event.target.value)}
+                onBlur={(event) => {
+                  const value = event.currentTarget.valueAsNumber;
+                  setDraftDistance(null);
+                  if (Number.isFinite(value) && value !== doorSideCenterCm) {
+                    onEquipmentCenterChange(placement.id, doorSideCoordinateCm(value), true);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") event.currentTarget.blur();
+                }}
+              />
+              cm
+            </span>
+          </label>
+        </div>
       )}
       <div className="asea-editor-actions">
         {canMoveAlongSide && (
@@ -255,7 +252,8 @@ export function EquipmentEditor({
             disabled={placement.centerCm === defaultCenter}
             onClick={() => onEquipmentCenterChange(placement.id, defaultCenter)}
           >
-            <RotateCcw size={17} aria-hidden="true" />
+            <RotateCcw size={14} aria-hidden="true" />
+            {text("resetAction")}
           </button>
         )}
         <button
@@ -265,7 +263,8 @@ export function EquipmentEditor({
           aria-label={text("removeEquipment")}
           onClick={() => onEquipmentRemove(placement.id)}
         >
-          <Trash2 size={17} aria-hidden="true" />
+          <Trash2 size={14} aria-hidden="true" />
+          {text("deleteAction")}
         </button>
       </div>
       <button type="button" className="asea-editor-confirm" onClick={onConfirm}>

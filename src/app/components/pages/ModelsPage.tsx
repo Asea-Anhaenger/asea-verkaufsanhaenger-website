@@ -28,7 +28,20 @@ export function ModelsPage({ onNavigate }: ModelsPageProps) {
               const modelCount = models.filter((model) => model.category === category.id).length;
 
               return (
-                <article key={category.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-[#b08a57]/20 bg-white shadow-lg">
+                <article
+                  key={category.id}
+                  className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[#b08a57]/20 bg-white shadow-lg"
+                  role="link"
+                  tabIndex={0}
+                  aria-label={`${content.name} ${t('models_discover')}`}
+                  onClick={() => onNavigate('model-category', { category: category.id })}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onNavigate('model-category', { category: category.id });
+                    }
+                  }}
+                >
                   <div className="h-64 overflow-hidden bg-[#f8f7f3]">
                     <ImageWithFallback src={category.image} alt={category.imageAlt[lang]} className="h-full w-full object-cover" />
                   </div>
@@ -43,6 +56,7 @@ export function ModelsPage({ onNavigate }: ModelsPageProps) {
                         href={getModelCategoryPath(category.id, lang)}
                         onClick={(event) => {
                           event.preventDefault();
+                          event.stopPropagation();
                           onNavigate('model-category', { category: category.id });
                         }}
                       >

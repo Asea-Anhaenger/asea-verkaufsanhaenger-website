@@ -304,7 +304,7 @@ function createEquipmentVisual(item: EquipmentPlacement, assets: ModelAssets) {
         [120, 46, 40],
         rotation,
         item.placementKey === "trailer-end"
-          ? { minY: 0.85, centerZ: 0, width: 0.4, depth: 2 }
+          ? { minY: 0.85, centerZ: 0 }
           : sidePlacement(side, 0.85, 1.2),
       );
       break;
