@@ -1,14 +1,18 @@
-import { ArrowRight } from 'lucide-react';
-import { Button } from '../ui/button';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
-import { motion } from 'motion/react';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { getHomepagePreviewReferences, getLatestApprovedReferences } from '../../lib/referenceUtils';
-import { getRevealAnimate, getRevealInitial, useTouchFriendlyMotion } from '../../lib/useTouchFriendlyMotion';
-import { AseaWordmark } from '../AseaWordmark';
 import { ReviewCard } from '../reviews/ReviewCard';
 import { MODEL_CATEGORIES, type ModelCategory } from '../../data/modelCatalog';
+import './home.css';
+
+const photos = [
+  '/images/asea-startseite-verkaufsanhaenger.jpg',
+  '/images/models/th-523t-01/04-interior.webp',
+  '/images/models/verkaufsanhaenger/20240717_120058.jpg',
+];
 
 interface HomePageProps {
   onNavigate: (page: string, data?: any) => void;
@@ -17,7 +21,9 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const { references } = useAdminData();
   const { lang, t } = useLanguage();
-  const touchFriendlyMotion = useTouchFriendlyMotion();
+  const [photo, setPhoto] = useState(0);
+  const title = t('home_hero_title').split(' ');
+  const split = lang === 'de' ? 1 : 2;
   const visibleRefs = getLatestApprovedReferences(references, 8);
   const mobilePreviewRefs = getHomepagePreviewReferences(references, 1);
   const tabletPreviewRefs = getHomepagePreviewReferences(references, 2);
@@ -34,90 +40,87 @@ export function HomePage({ onNavigate }: HomePageProps) {
   ];
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#e8e5de]" style={{ height: '480px' }}>
+    <div className="asea-home">
+      <section className="home-cover">
         <ImageWithFallback
-          src="/images/asea-startseite-verkaufsanhaenger.jpg"
+          key={photo}
+          src={photos[photo]}
           alt={t('home_hero_alt')}
-          className="absolute inset-0 h-full w-full object-cover md:object-contain"
+          className="absolute inset-0 h-full w-full object-cover"
           loading="eager"
           fetchPriority="high"
-          width={3361}
-          height={1911}
-          style={{ objectPosition: 'right center', transform: 'scale(1.12)', transformOrigin: 'right bottom' }}
         />
-
-        <div
-          className="absolute inset-0 z-10 md:hidden"
-          style={{ background: 'linear-gradient(to top, #f8f7f3 30%, rgba(248,247,243,0.88) 52%, rgba(248,247,243,0.3) 75%, transparent 100%)' }}
-        />
-
-        <div
-          className="absolute inset-0 z-10 hidden md:block"
-          style={{ clipPath: 'polygon(0 0, 54% 0, 42% 100%, 0 100%)', background: '#f8f7f3' }}
-        />
-
-        <div
-          className="absolute inset-0 z-20 hidden md:block"
-          style={{
-            clipPath: 'polygon(53.7% 0, 54.5% 0, 42.3% 100%, 41.5% 100%)',
-            background: 'linear-gradient(to bottom, #161615 0%, #161615 80%, #b08a57 80%, #b08a57 100%)',
-          }}
-        />
-
-        <motion.div
-          className="absolute inset-0 z-30 flex flex-col justify-end md:justify-center pb-8 md:pb-0 px-6 md:px-12 lg:px-16 xl:px-24"
-          initial={getRevealInitial(touchFriendlyMotion, -30)}
-          animate={getRevealAnimate(touchFriendlyMotion)}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="max-w-full md:max-w-[38%]">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a7445] md:text-xs">
-              {t('home_badge')}
-            </p>
-            <h1 className="text-[28px] sm:text-[34px] md:text-[27px] lg:text-[34px] xl:text-[42px] font-bold leading-tight tracking-[0.04em] text-[#2f2f2d] mb-0">
-              {t('home_hero_title')}
-            </h1>
-            <AseaWordmark size="hero" className="mb-4 md:mb-6" />
-
-            <div className="mb-5 md:mb-8 pl-3 md:pl-4 border-l-2 border-[#b08a57]/40 space-y-1 md:space-y-2">
-              <p className="text-[12px] md:text-[15px] font-medium tracking-[0.04em] text-[#2f2f2d]/70">{t('home_hero_claim1')}</p>
-              <p className="text-[12px] md:text-[15px] font-medium tracking-[0.04em] text-[#2f2f2d]/70">{t('home_hero_claim2')}</p>
-              <p className="text-[12px] md:text-[15px] font-medium tracking-[0.04em] text-[#2f2f2d]/70">{t('home_hero_claim3')}</p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                onClick={() => onNavigate('contact')}
-                className="inline-flex w-fit items-center gap-2 bg-[#2f2f2d] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-all duration-200 hover:bg-[#1c1c1a] md:px-6 md:text-[13px]"
-              >
-                {t('home_cta_primary')}
-                <ArrowRight size={12} />
-              </button>
-              <button
-                onClick={() => onNavigate('models')}
-                className="inline-flex w-fit items-center gap-2 border border-[#2f2f2d]/25 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#2f2f2d]/70 transition-all duration-200 hover:border-[#2f2f2d]/50 hover:bg-[#2f2f2d]/5 hover:text-[#2f2f2d] md:px-6 md:text-[13px]"
-              >
-                {t('home_cta_secondary')}
-                <ArrowRight size={12} />
-              </button>
-            </div>
+        <div className="home-wrap home-lead">
+          <p className="home-origin">{t('home_badge')}</p>
+          <h1>{title.slice(0, split).join(' ')} <em>{title.slice(split).join(' ')}</em></h1>
+          <div className="home-actions">
+            <button type="button" className="home-solid" onClick={() => onNavigate('contact')}>
+              {t('home_cta_primary')} <ArrowRight size={18} />
+            </button>
+            <button type="button" className="home-link" onClick={() => onNavigate('models')}>
+              {t('home_cta_secondary')} <ArrowRight size={17} />
+            </button>
           </div>
-        </motion.div>
+        </div>
+        <div className="home-wrap home-caption">
+          <p>
+            <span>{t('home_hero_claim1')}</span>{' '}
+            <span>{t('home_hero_claim2')}</span>{' '}
+            <span>{t('home_hero_claim3')}</span>
+          </p>
+          <div className="home-controls">
+            <span aria-live="polite">0{photo + 1} / 0{photos.length}</span>
+            <button type="button" aria-label={t('review_image_previous')} onClick={() => setPhoto((photo + photos.length - 1) % photos.length)}>
+              <ArrowLeft size={20} />
+            </button>
+            <button type="button" aria-label={t('review_image_next')} onClick={() => setPhoto((photo + 1) % photos.length)}>
+              <ArrowRight size={20} />
+            </button>
+          </div>
+        </div>
       </section>
 
-      {/* Erfahrungen Section */}
-      <section className="relative overflow-hidden bg-[#f5f3ee] py-14 md:py-20">
-        <div className="absolute inset-0 opacity-[0.45] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(176,138,87,0.12) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
-        <div className="container relative z-10 mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
-          <div className="mx-auto mb-9 max-w-3xl text-center md:mb-12">
-            <h2 className="text-2xl font-bold text-[#2f2f2d] md:text-4xl lg:text-5xl">
-              {t('home_refs_title')}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#77756f] md:text-lg">
-              {t('home_refs_subtitle')}
-            </p>
+      <section className="home-wrap home-section">
+        <div className="home-heading">
+          <h2>{t('home_models_title')}</h2>
+          <button type="button" className="home-link" onClick={() => onNavigate('models')}>
+            {t('home_models_view_all')} <ArrowRight size={17} />
+          </button>
+        </div>
+        <div className="home-models">
+          {(['sales', 'cooling', 'exhibition'] as ModelCategory[]).map((category) => {
+            const entry = MODEL_CATEGORIES.find((item) => item.id === category)!;
+            const src = category === 'sales' ? '/images/models/th-523t-01/homepage-preview.webp' : entry.image;
+            const alt = category === 'sales' ? entry.translations[lang].name + ' TH 523T.01' : entry.imageAlt[lang];
+            return (
+              <article key={category}>
+                <ImageWithFallback src={src} alt={alt} className="w-full aspect-[4/3] object-cover" />
+                <h3>{entry.translations[lang].name}</h3>
+                <p>{entry.translations[lang].description}</p>
+                <button
+                  type="button"
+                  className="home-link"
+                  aria-label={`${entry.translations[lang].name} ${t('home_model_learn_more')}`}
+                  onClick={() => onNavigate('model-category', { category })}
+                >
+                  {t('home_model_learn_more')} <ArrowRight size={17} />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="home-reviews">
+        <div className="home-wrap home-section">
+          <div className="home-heading">
+            <div>
+              <h2>{t('home_refs_title')}</h2>
+              <p>{t('home_refs_subtitle')}</p>
+            </div>
+            <button type="button" className="home-link" onClick={() => onNavigate('reviews')}>
+              {t('reviews_all_button')} <ArrowRight size={17} />
+            </button>
           </div>
 
           {mobilePreviewRefs.length > 0 && (
@@ -155,7 +158,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           )}
 
           {visibleRefs.length > 0 && (
-            <div className="hidden grid-cols-4 gap-x-7 gap-y-11 px-3 py-3 lg:grid">
+            <div className="hidden gap-x-7 gap-y-11 px-3 py-3 lg:grid lg:grid-cols-4">
               {visibleRefs.map((review, index) => (
                 <ReviewCard
                   key={review.id}
@@ -168,147 +171,39 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
           )}
-
-          <div className="mt-9 flex justify-center px-6 md:mt-12">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onNavigate('reviews')}
-              className="border-[#b08a57]/50 bg-white/80 text-[#2f2f2d] shadow-sm hover:bg-white"
-            >
-              {t('reviews_all_button')}
-              <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* Models Preview Section */}
-      <section className="py-16 md:py-20 bg-white relative overflow-hidden">
-        <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {(['sales', 'cooling', 'exhibition'] as ModelCategory[]).map((category, index) => {
-              const entry = MODEL_CATEGORIES.find((item) => item.id === category)!;
-              const src = category === 'sales'
-                ? '/images/models/th-523t-01/homepage-preview.webp'
-                : entry.image;
-              const alt = category === 'sales'
-                ? entry.translations[lang].name + ' TH 523T.01'
-                : entry.imageAlt[lang];
-              return (
-              <motion.div
-                key={category}
-                className="group glass rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 relative h-full flex flex-col cursor-pointer"
-                role="link"
-                tabIndex={0}
-                aria-label={`${entry.translations[lang].name} ${t('home_model_learn_more')}`}
-                onClick={() => onNavigate('model-category', { category })}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onNavigate('model-category', { category });
-                  }
-                }}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.07 }}
-                whileHover={touchFriendlyMotion ? undefined : { y: -2 }}
-              >
-                <div className="relative h-56 md:h-64 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2f2f2d]/40 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <ImageWithFallback
-                    src={src}
-                    alt={alt}
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
-                  />
-                </div>
-                <div className="p-5 md:p-6 bg-white/80 backdrop-blur-sm flex flex-1 flex-col">
-                  <h3 className="text-lg md:text-xl text-[#2f2f2d] mb-2 leading-tight min-h-[3.25rem]">{entry.translations[lang].name}</h3>
-                  <p className="text-sm md:text-base text-[#77756f] mb-4 line-clamp-3 min-h-[4.5rem]">{entry.translations[lang].description}</p>
-                  <Button
-                    variant="outline"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onNavigate('model-category', { category });
-                    }}
-                    className="group/btn border-[#b08a57]/50 text-[#2f2f2d] hover:bg-[#b08a57]/10 w-full sm:w-auto mt-auto"
-                  >
-                    {t('home_model_learn_more')}
-                    <ArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-transform" size={16} />
-                  </Button>
-                </div>
-              </motion.div>
-              );
-            })}
-          </div>
-
+      <section className="home-wrap home-section home-craft">
+        <div>
+          <h2>{t('home_features_title')}</h2>
+          {t('home_features_subtitle') && <p>{t('home_features_subtitle')}</p>}
+          <ImageWithFallback src="/images/models/verkaufsanhaenger/20240719_095754.jpg" alt={t('home_hero_alt')} />
         </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-16 md:py-20 gradient-accent relative">
-        <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
-          <motion.div
-            className="text-center mb-10 md:mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-2xl md:text-3xl lg:text-5xl text-[#2f2f2d] mb-3 md:mb-4">{t('home_features_title')}</h2>
-            {t('home_features_subtitle') && (
-              <p className="text-base md:text-xl text-[#77756f] max-w-2xl mx-auto">{t('home_features_subtitle')}</p>
-            )}
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-9">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                className="relative border-t-2 border-[#b08a57]/35 pt-5 pr-2"
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-              >
-                <h3 className="text-base md:text-xl text-[#2f2f2d] mb-2 md:mb-3">{t(feature.titleKey)}</h3>
-                <p className="text-sm md:text-base text-[#77756f] leading-relaxed">{t(feature.descKey)}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 md:py-20 gradient-primary relative overflow-hidden">
-        <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24 relative z-10">
-          <motion.div
-            className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-2xl md:text-3xl lg:text-5xl mb-4 md:mb-6 text-white font-bold">{t('home_cta_title')}</h2>
-            <p className="text-base md:text-xl text-white/85 mb-6 md:mb-8 leading-relaxed">{t('home_cta_desc')}</p>
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-              <Button
-                size="lg"
-                onClick={() => onNavigate('contact')}
-                className="bg-white text-[#b08a57] hover:bg-white/90 hover:shadow-xl transition-all duration-300 font-semibold"
-              >
-                +43 664 410 5 007
-              </Button>
-              <Button
-                size="lg"
-                onClick={() => onNavigate('contact')}
-                className="bg-transparent border-2 border-white text-white hover:bg-white/15 transition-all duration-300 font-semibold"
-              >
-                {t('home_cta_form')}
-              </Button>
+        <div>
+          {features.map(feature => (
+            <div className="home-feature" key={feature.titleKey}>
+              <h3>{t(feature.titleKey)}</h3>
+              <p>{t(feature.descKey)}</p>
             </div>
-          </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-contact">
+        <div className="home-wrap home-section">
+          <h2>{t('home_cta_title')}</h2>
+          <div>
+            <p>{t('home_cta_desc')}</p>
+            <div className="home-actions">
+              <button type="button" className="home-solid" onClick={() => onNavigate('contact')}>
+                {t('home_cta_form')} <ArrowRight size={18} />
+              </button>
+              <button type="button" className="home-link" onClick={() => onNavigate('contact')}>
+                +43 664 410 5 007
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
