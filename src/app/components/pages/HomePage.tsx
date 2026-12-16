@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -8,12 +7,6 @@ import { ReviewCard } from '../reviews/ReviewCard';
 import { MODEL_CATEGORIES, type ModelCategory } from '../../data/modelCatalog';
 import './home.css';
 
-const photos = [
-  '/images/asea-startseite-verkaufsanhaenger.jpg',
-  '/images/models/th-523t-01/04-interior.webp',
-  '/images/models/verkaufsanhaenger/20240717_120058.jpg',
-];
-
 interface HomePageProps {
   onNavigate: (page: string, data?: any) => void;
 }
@@ -21,7 +14,6 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const { references } = useAdminData();
   const { lang, t } = useLanguage();
-  const [photo, setPhoto] = useState(0);
   const title = t('home_hero_title').split(' ');
   const split = lang === 'de' ? 1 : 2;
   const visibleRefs = getLatestApprovedReferences(references, 8);
@@ -43,8 +35,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="asea-home">
       <section className="home-cover">
         <ImageWithFallback
-          key={photo}
-          src={photos[photo]}
+          src="/images/asea-startseite-verkaufsanhaenger.jpg"
+          width={3361}
+          height={1911}
           alt={t('home_hero_alt')}
           className="absolute inset-0 h-full w-full object-cover"
           loading="eager"
@@ -59,22 +52,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </button>
             <button type="button" className="home-link" onClick={() => onNavigate('models')}>
               {t('home_cta_secondary')} <ArrowRight size={17} />
-            </button>
-          </div>
-        </div>
-        <div className="home-wrap home-caption">
-          <p>
-            <span>{t('home_hero_claim1')}</span>{' '}
-            <span>{t('home_hero_claim2')}</span>{' '}
-            <span>{t('home_hero_claim3')}</span>
-          </p>
-          <div className="home-controls">
-            <span aria-live="polite">0{photo + 1} / 0{photos.length}</span>
-            <button type="button" aria-label={t('review_image_previous')} onClick={() => setPhoto((photo + photos.length - 1) % photos.length)}>
-              <ArrowLeft size={20} />
-            </button>
-            <button type="button" aria-label={t('review_image_next')} onClick={() => setPhoto((photo + 1) % photos.length)}>
-              <ArrowRight size={20} />
             </button>
           </div>
         </div>
@@ -124,7 +101,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {mobilePreviewRefs.length > 0 && (
-            <div className="grid grid-cols-1 justify-items-center gap-y-9 px-4 py-3 md:hidden">
+            <div className="grid justify-items-center md:hidden">
               {mobilePreviewRefs.map((review, index) => (
                 <ReviewCard
                   key={review.id}
@@ -132,7 +109,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   variant="polaroid"
                   index={index}
                   truncateText
-                  className="w-full max-w-[315px]"
+                  compact
+                  className="w-full max-w-[230px]"
                 />
               ))}
             </div>
@@ -140,9 +118,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           {tabletPreviewRefs.length > 0 && (
             <div
-              className={`hidden justify-items-center gap-x-6 gap-y-9 px-3 py-3 md:grid lg:hidden ${
-                tabletPreviewRefs.length === 1 ? 'mx-auto max-w-[330px] grid-cols-1' : 'mx-auto max-w-[700px] grid-cols-2'
-              }`}
+              className="hidden justify-center gap-6 md:grid lg:hidden grid-flow-col auto-cols-[230px]"
             >
               {tabletPreviewRefs.map((review, index) => (
                 <ReviewCard
@@ -151,14 +127,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   variant="polaroid"
                   index={index}
                   truncateText
-                  className="w-full max-w-[320px]"
+                  compact
+                  className="w-full max-w-[230px]"
                 />
               ))}
             </div>
           )}
 
           {visibleRefs.length > 0 && (
-            <div className="hidden gap-x-7 gap-y-11 px-3 py-3 lg:grid lg:grid-cols-4">
+            <div className="mx-auto hidden max-w-[992px] gap-6 lg:grid lg:grid-cols-4">
               {visibleRefs.map((review, index) => (
                 <ReviewCard
                   key={review.id}
@@ -166,7 +143,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   variant="polaroid"
                   index={index}
                   truncateText
-                  className="mx-auto w-full max-w-[320px]"
+                  compact
+                  className="w-full max-w-[230px]"
                 />
               ))}
             </div>
@@ -178,14 +156,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div>
           <h2>{t('home_features_title')}</h2>
           {t('home_features_subtitle') && <p>{t('home_features_subtitle')}</p>}
-          <ImageWithFallback src="/images/models/verkaufsanhaenger/20240719_095754.jpg" alt={t('home_hero_alt')} />
+          <p className="home-promises">
+            {t('home_hero_claim1')}<br />
+            {t('home_hero_claim2')}<br />
+            {t('home_hero_claim3')}
+          </p>
         </div>
         <div>
-          {features.map(feature => (
-            <div className="home-feature" key={feature.titleKey}>
-              <h3>{t(feature.titleKey)}</h3>
+          {features.map((feature, index) => (
+            <details className="home-feature" key={feature.titleKey} open={index === 0}>
+              <summary>
+                {t(feature.titleKey)}
+                <Plus size={20} strokeWidth={1.5} aria-hidden="true" />
+              </summary>
               <p>{t(feature.descKey)}</p>
-            </div>
+            </details>
           ))}
         </div>
       </section>
