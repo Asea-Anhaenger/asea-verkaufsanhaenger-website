@@ -423,25 +423,52 @@ function availableHoodSegment(
   };
 }
 
+function planSplashGuards(items: EquipmentPlacement[]) {
+  const length = trailerConfiguration.planReference.interiorLengthCm;
+  const guards = items.flatMap(item => {
+    if (item.automaticAccessory) return [];
+    const rule = getAccessoryRules(item).find(entry => entry.id === "splash-guard");
+    if (!rule) return [];
+    const setting = getAccessorySetting(item, rule);
+    if (!setting.enabled) return [];
+    const widthCm = setting.lengthCm ?? splashGuardMinimumLengthCm;
+    const half = widthCm / 2;
+    const centerCm = Math.min(length - half, Math.max(half, item.centerCm));
+    const appliance = interval(item.centerCm, collisionWidthCm(item, equipmentPlacementDefinitions[item.productId]));
+    return [{ item, appliance, widthCm, centerCm }];
+  }).sort((a, b) => a.item.centerCm - b.item.centerCm);
+
+  // At 130 cm minimum, only two guards fit along the 360 cm serving side.
+  if (guards.reduce((sum, guard) => sum + guard.widthCm, 0) > length) return null;
+  const [left, right] = guards;
+  if (right) {
+    const end = left.centerCm + left.widthCm / 2;
+    const start = right.centerCm - right.widthCm / 2;
+    if (end > start) {
+      // The seam must lie between the appliances and keep both panes inside the trailer.
+      const min = Math.max(left.widthCm, left.appliance.endCm);
+      const max = Math.min(length - right.widthCm, right.appliance.startCm);
+      if (min > max) return null;
+      const seam = Math.max(min, Math.min(max, (end + start) / 2));
+      left.centerCm = seam - left.widthCm / 2;
+      right.centerCm = seam + right.widthCm / 2;
+    }
+  }
+  return new Map(guards.map(guard => [guard.item.id, guard]));
+}
+
 export function synchronizeAutomaticAccessories(state: EquipmentConfigurationState): EquipmentConfigurationState {
   const mainItems = state.items.filter((item) => !item.automaticAccessory);
+  const guards = planSplashGuards(mainItems);
+  if (!guards) throw new Error("Insufficient space for splash guards");
   const wallCabinets = mainItems.filter((item) => item.productId === "wall-cabinet" && item.side === "closed-wall");
   const accessories = mainItems.flatMap((item) => {
     return getAccessoryRules(item).flatMap((rule) => {
       const setting = getAccessorySetting(item, rule);
       if (!setting.enabled) return [];
-      const desiredWidthCm = rule.id === "extractor-hood"
-        ? equipmentPlacementDefinitions[item.productId].widthCm
-        : setting.lengthCm ?? splashGuardMinimumLengthCm;
       const placement = rule.id === "extractor-hood"
-        ? availableHoodSegment(item.centerCm, desiredWidthCm, wallCabinets)
-        : {
-            centerCm: Math.min(
-              trailerConfiguration.planReference.interiorLengthCm - desiredWidthCm / 2,
-              Math.max(desiredWidthCm / 2, item.centerCm),
-            ),
-            widthCm: desiredWidthCm,
-          };
+        ? availableHoodSegment(item.centerCm, equipmentPlacementDefinitions[item.productId].widthCm, wallCabinets)
+        : guards.get(item.id);
       if (!placement) return [];
       return {
         id: automaticAccessoryId(item.id, rule.id),
@@ -475,7 +502,7 @@ export function setEquipmentAccessoryEnabled(
       },
     };
   });
-  return synchronizeAutomaticAccessories({ items });
+  return planSplashGuards(items) ? synchronizeAutomaticAccessories({ items }) : state;
 }
 
 export function setEquipmentAccessoryLength(
@@ -500,7 +527,7 @@ export function setEquipmentAccessoryLength(
       },
     };
   });
-  return synchronizeAutomaticAccessories({ items });
+  return planSplashGuards(items) ? synchronizeAutomaticAccessories({ items }) : state;
 }
 
 export function clampEquipmentCenter(productId: ConfigurableProductId, value: number) {
@@ -556,6 +583,11 @@ export function findConfigurationCollision(
     : clampEquipmentCenter(item.productId, requestedCenterCm);
   const itemInterval = interval(centerCm, collisionWidthCm(item, definition));
   const requestedSides = occupiedSides(item, definition, requestedSide);
+
+  if (definition.accessoryRules?.[requestedSide]?.some(rule => rule.id === "splash-guard")) {
+    const others = state.items.filter(entry => entry.id !== item.id);
+    if (!planSplashGuards([...others, { ...item, side: requestedSide, centerCm }])) return "splash-guard";
+  }
 
   if (requestedSide === "closed-wall" && (item.productId === "wall-cabinet" || item.productId === "extractor-hood")) {
     const blockingProduct = item.productId === "wall-cabinet" ? "extractor-hood" : "wall-cabinet";
@@ -618,10 +650,14 @@ export function findFreeEquipmentCenter(
   state: EquipmentConfigurationState,
   productId: ConfigurableProductId,
   side: EquipmentSide,
+  existing?: EquipmentPlacement,
 ) {
   const definition = equipmentPlacementDefinitions[productId];
   if (!definition.allowedSides.includes(side)) return null;
-  const item: EquipmentPlacement = { id: "candidate", productId, side, centerCm: definition.defaultCenterCm[side] };
+  const item: EquipmentPlacement = {
+    id: existing?.id ?? "candidate", productId, side, centerCm: definition.defaultCenterCm[side],
+    accessorySettings: existing?.accessorySettings,
+  };
   for (const candidate of candidateCenters(productId, side)) {
     if (candidate < definition.minCenterCm || candidate > definition.maxCenterCm) continue;
     if (!findConfigurationCollision(state, item, candidate, side)) return clampEquipmentCenter(productId, candidate);
@@ -721,7 +757,7 @@ export function moveEquipmentSide(state: EquipmentConfigurationState, id: string
   const definition = equipmentPlacementDefinitions[item.productId];
   if (definition.placementType !== "side") return { state, collisionWith: "side-not-allowed" };
   if (!definition.allowedSides.includes(side)) return { state, collisionWith: "side-not-allowed" };
-  const centerCm = findFreeEquipmentCenter(state, item.productId, side);
+  const centerCm = findFreeEquipmentCenter(state, item.productId, side, item);
   if (centerCm === null) return { state, collisionWith: "no-space" };
   return {
     state: synchronizeAutomaticAccessories({ items: state.items.map((entry) => entry.id === id ? { ...entry, side, centerCm, placementKey: undefined } : entry) }),

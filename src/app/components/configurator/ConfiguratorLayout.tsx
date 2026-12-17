@@ -151,11 +151,15 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
     accessoryId: AutomaticAccessoryId,
     enabled: boolean,
   ) {
-    setEquipmentState((state) => setEquipmentAccessoryEnabled(state, equipmentId, accessoryId, enabled));
+    const next = setEquipmentAccessoryEnabled(equipmentState, equipmentId, accessoryId, enabled);
+    if (next === equipmentState) showNotice(text("noSpaceNotice"));
+    else setEquipmentState(next);
   }
 
   function handleAccessoryLengthChange(equipmentId: string, lengthCm: number) {
-    setEquipmentState((state) => setEquipmentAccessoryLength(state, equipmentId, "splash-guard", lengthCm));
+    const next = setEquipmentAccessoryLength(equipmentState, equipmentId, "splash-guard", lengthCm);
+    if (next === equipmentState) showNotice(text("noSpaceNotice"));
+    else setEquipmentState(next);
   }
 
   async function handleFinishSubmit(customer: ConfigurationCustomer) {

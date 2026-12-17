@@ -17,6 +17,34 @@ import {
 } from "./equipmentConfiguration";
 
 describe("configurable equipment rules", () => {
+  it("fits two full splash guards edge to edge without moving the appliances", () => {
+    const added = addEquipment(createDefaultEquipmentConfiguration(), "electric-griddle", "sales-hatch");
+    expect(added.item).not.toBeNull();
+    const guards = added.state.items.filter(item => item.automaticAccessory === "splash-guard")
+      .sort((a, b) => a.centerCm - b.centerCm);
+    expect(guards).toHaveLength(2);
+    expect(guards.map(item => item.widthCm)).toEqual([130, 130]);
+    expect(guards[0].centerCm + 65).toBe(guards[1].centerCm - 65);
+    expect(added.state.items.find(item => item.productId === "gas-griddle")?.centerCm).toBe(180);
+    expect(addEquipment(added.state, "electric-griddle", "sales-hatch").item).toBeNull();
+  });
+
+  it("rejects impossible guard lengths and keeps both panes inside the trailer", () => {
+    const state = synchronizeAutomaticAccessories({ items: [
+      { id: "left", productId: "contact-grill", side: "sales-hatch", centerCm: 80 },
+      { id: "right", productId: "gas-griddle", side: "sales-hatch", centerCm: 230 },
+    ] });
+    const extended = setEquipmentAccessoryLength(state, "left", "splash-guard", 180);
+    expect(extended.items.find(item => item.parentEquipmentId === "left")).toMatchObject({ widthCm: 180, centerCm: 90 });
+    expect(extended.items.find(item => item.parentEquipmentId === "right")).toMatchObject({ widthCm: 130, centerCm: 245 });
+    expect(setEquipmentAccessoryLength(extended, "left", "splash-guard", 240)).toBe(extended);
+    expect(moveEquipment(extended, "right", 220).state).toBe(extended);
+    const disabled = setEquipmentAccessoryEnabled(extended, "left", "splash-guard", false);
+    const moved = moveEquipment(disabled, "right", 220);
+    expect(moved.collisionWith).toBeNull();
+    expect(setEquipmentAccessoryEnabled(moved.state, "left", "splash-guard", true)).toBe(moved.state);
+  });
+
   it("keeps the standard equipment in its existing places", () => {
     const state = createDefaultEquipmentConfiguration();
 
