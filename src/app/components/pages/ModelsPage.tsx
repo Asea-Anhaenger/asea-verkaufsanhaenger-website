@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { ImageCredit } from '../ImageCredit';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildPublicModels, getModelCategoryPath, MODEL_CATEGORIES } from '../../data/modelCatalog';
@@ -42,8 +43,9 @@ export function ModelsPage({ onNavigate }: ModelsPageProps) {
                     }
                   }}
                 >
-                  <div className="h-64 overflow-hidden bg-[#f8f7f3]">
-                    <ImageWithFallback src={category.image} alt={category.imageAlt[lang]} className="h-full w-full object-cover" />
+                  <div className="relative h-64 overflow-hidden bg-[#f8f7f3]">
+                    <ImageWithFallback src={category.image} alt={category.imageAlt[lang]} className={category.id === 'sales' ? 'h-full w-full bg-white object-contain' : 'h-full w-full object-cover'} />
+                    <ImageCredit src={category.image} />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h2 className="mb-3 text-2xl font-semibold text-[#2f2f2d]">{content.name}</h2>

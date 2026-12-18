@@ -83,11 +83,11 @@ export const MODEL_CATEGORIES: ModelCategoryInfo[] = [
   {
     id: 'sales',
     slug: 'verkaufsanhaenger',
-    image: '/images/models/verkaufsanhaenger/20240717_120015.jpg',
+    image: '/images/models/verkaufsanhaenger/standard-open.png',
     imageAlt: {
-      de: 'ASEA Verkaufsanhänger in vollständiger Außenansicht',
-      en: 'ASEA sales trailer in a complete exterior view',
-      sk: 'Predajný príves ASEA v celkovom vonkajšom pohľade',
+      de: 'ASEA Verkaufsanhänger Standard mit geöffneter Verkaufsklappe',
+      en: 'ASEA Standard sales trailer with open serving hatch',
+      sk: 'Predajný príves ASEA Standard s otvoreným predajným oknom',
     },
     translations: {
       de: {
