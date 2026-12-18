@@ -1,4 +1,5 @@
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { ImageCredit } from '../ImageCredit';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../context/LanguageContext';
 import { getRevealAnimate, getRevealInitial, useTouchFriendlyMotion } from '../../lib/useTouchFriendlyMotion';
@@ -106,7 +107,8 @@ export function AboutPage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <h3 className="mt-5 text-xl font-medium leading-tight text-[#2f2f2d] md:text-2xl">
+                <ImageCredit src={member.image} below />
+                <h3 className="mt-2 text-xl font-medium leading-tight text-[#2f2f2d] md:text-2xl">
                   {t(member.nameKey)}
                 </h3>
                 <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[#77756f]">
@@ -127,6 +129,7 @@ export function AboutPage() {
                 alt={t('about_team_group_alt')}
                 className="absolute inset-x-0 bottom-0 h-[111%] w-full object-cover object-bottom"
               />
+              <ImageCredit src="/about-team-group-placeholder.png" />
             </div>
           </div>
 

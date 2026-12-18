@@ -127,6 +127,7 @@ export const sk = {
   about_team_member4_name: "Sophie Prungraber",
   about_team_member4_role: "Marketing & Social Media",
   about_team_member4_desc: "Komunikácia, obsah a prezentácia navonok.",
+  image_ai_generated: 'Vygenerované pomocou AI',
   about_team_group_alt: 'Tím ASEA pred predajnými prívesmi',
   about_team_group_eyebrow: 'Spoločne dokážeme viac',
   about_team_group_title: 'Silný tím pre vaše projekty.',

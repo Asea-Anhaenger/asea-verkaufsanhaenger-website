@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { ImageCredit } from '../ImageCredit';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useLanguage } from '../../context/LanguageContext';
 import {
@@ -70,12 +71,13 @@ export function ModelCategoryPage({ category, onNavigate }: ModelCategoryPagePro
           <div className="grid items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {models.map((model) => (
               <article key={model.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-[#b08a57]/20 bg-white shadow-sm">
-                <div className="h-56 overflow-hidden bg-[#f8f7f3] md:h-60">
+                <div className="relative h-56 overflow-hidden bg-[#f8f7f3] md:h-60">
                   <ImageWithFallback
                     src={model.image}
                     alt={model.imageAlts[0] ?? model.name}
                     className={model.slug === 'verkaufsanhaenger' ? 'h-full w-full bg-white object-contain' : 'h-full w-full object-cover'}
                   />
+                  <ImageCredit src={model.image} />
                 </div>
                 <div className="flex flex-1 flex-col p-5 md:p-6">
                   <h2 className="mb-4 text-2xl font-semibold leading-tight text-[#2f2f2d]">{model.name}</h2>

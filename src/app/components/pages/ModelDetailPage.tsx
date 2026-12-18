@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { ImageCredit } from '../ImageCredit';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAdminData } from '../../context/AdminDataContext';
 import { ReferenceCard } from '../references/ReferenceCard';
@@ -78,6 +79,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
                   alt={model.imageAlts[selectedImageIndex] ?? `${model.name} - ${selectedImageIndex + 1}`}
                   className="w-full h-full object-cover"
                 />
+                <ImageCredit src={images[selectedImageIndex]} />
               </div>
             </div>
 
