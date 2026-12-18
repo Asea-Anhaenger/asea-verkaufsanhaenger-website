@@ -74,7 +74,7 @@ export function ModelCategoryPage({ category, onNavigate }: ModelCategoryPagePro
                   <ImageWithFallback
                     src={model.image}
                     alt={model.imageAlts[0] ?? model.name}
-                    className="h-full w-full object-cover"
+                    className={model.slug === 'verkaufsanhaenger' ? 'h-full w-full bg-white object-contain' : 'h-full w-full object-cover'}
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5 md:p-6">

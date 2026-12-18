@@ -81,7 +81,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 sm:gap-4">
+            <div className={`grid gap-2 sm:gap-4 ${images.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
               {images.map((img, index) => (
                 <button
                   key={index}

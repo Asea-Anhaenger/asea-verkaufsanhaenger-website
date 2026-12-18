@@ -23,13 +23,13 @@ describe('model catalog', () => {
     expect(getModelCategoryFromPath('/sk/modelle/kategorie/kuehlanhaenger')).toBe('cooling');
   });
 
-  it('only enables the configurator for the established sales trailer and keeps its four admin images', () => {
+  it('only enables the configurator for the established sales trailer and includes its five photos', () => {
     const salesModels = MODEL_CATALOG.filter((model) => model.category === 'sales');
     const establishedModel = salesModels.find((model) => model.slug === 'verkaufsanhaenger');
     const newModel = salesModels.find((model) => model.slug === 'th-523t-01');
 
     expect(establishedModel?.configurable).toBe(true);
-    expect(establishedModel?.images).toHaveLength(4);
+    expect(establishedModel?.images).toHaveLength(5);
     expect(newModel?.configurable).toBe(false);
   });
 

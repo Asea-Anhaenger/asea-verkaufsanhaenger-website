@@ -157,7 +157,15 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     try {
       const overrides = await fetchModelOverridesFromSupabase();
       const overridesById = new Map(overrides.map((model) => [model.id, model]));
-      setModels(INITIAL_MODELS.map((model) => ({ ...model, ...(overridesById.get(model.id) ?? {}) })));
+      setModels(INITIAL_MODELS.map((model) => {
+        const override = overridesById.get(model.id);
+        const merged = { ...model, ...override };
+        // The original Standard gallery had four slots; new admin saves include all five.
+        if (model.id === 1 && override && (override.images?.length ?? 0) <= 4) {
+          return { ...merged, imageUrl: model.imageUrl, images: undefined };
+        }
+        return merged;
+      }));
     } catch (error) {
       console.warn('Gespeicherte Modelländerungen konnten nicht geladen werden.', error);
     }

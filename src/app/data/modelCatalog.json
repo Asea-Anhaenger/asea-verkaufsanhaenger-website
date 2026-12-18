@@ -6,10 +6,11 @@
     "configurable": true,
     "referenceModelName": "Verkaufsanhänger",
     "images": [
-      "/images/models/verkaufsanhaenger/20240717_120015.jpg",
-      "/images/models/verkaufsanhaenger/20240717_120058.jpg",
-      "/images/models/verkaufsanhaenger/20240719_095754.jpg",
-      "/images/models/verkaufsanhaenger/20260528_140616.jpg"
+      "/images/models/verkaufsanhaenger/standard-open.png",
+      "/images/models/verkaufsanhaenger/standard-front.png",
+      "/images/models/verkaufsanhaenger/standard-side.png",
+      "/images/models/verkaufsanhaenger/standard-interior.png",
+      "/images/models/verkaufsanhaenger/standard-rear.png"
     ],
     "specs": [
       { "labelKey": "spec_laenge", "value": "3,6 m" },
@@ -28,7 +29,7 @@
         "price": "Netto ab 15.800 €",
         "baseEquipment": ["Ausstattung und Konfigurationsmöglichkeiten werden individuell abgestimmt."],
         "construction": ["Weitere technische Details werden persönlich geklärt."],
-        "imageAlts": ["ASEA Verkaufsanhänger in vollständiger Außenansicht", "ASEA Verkaufsanhänger aus seitlicher Perspektive", "Innenraum des ASEA Verkaufsanhängers", "Ausstattungsdetail des ASEA Verkaufsanhängers"],
+        "imageAlts": ["Verkaufsanhänger Standard mit geöffneter Verkaufsklappe", "Frontansicht mit Eingangstür", "Geschlossene Seitenansicht", "Innenraum mit Arbeitsflächen", "Geschlossener Anhänger in Dreiviertelansicht"],
         "seoTitle": "Verkaufsanhänger nach Maß | ASEA",
         "seoDescription": "Entdecken Sie den bewährten ASEA Verkaufsanhänger mit persönlicher Beratung und individuell abgestimmter Ausstattung."
       },
@@ -40,7 +41,7 @@
         "price": "Net from €15,800",
         "baseEquipment": ["Equipment and configuration options are agreed individually."],
         "construction": ["Further technical details are clarified personally."],
-        "imageAlts": ["ASEA sales trailer in a complete exterior view", "Side view of the ASEA sales trailer", "Interior of the ASEA sales trailer", "Equipment detail of the ASEA sales trailer"],
+        "imageAlts": ["Standard sales trailer with open serving hatch", "Front view with entrance door", "Closed side view", "Interior with worktops", "Three-quarter view of the closed trailer"],
         "seoTitle": "Custom sales trailer | ASEA",
         "seoDescription": "Discover the proven ASEA sales trailer with personal advice and individually coordinated equipment."
       },
@@ -52,7 +53,7 @@
         "price": "Netto od 15 800 €",
         "baseEquipment": ["Vybavenie a možnosti konfigurácie sa dohodnú individuálne."],
         "construction": ["Ďalšie technické podrobnosti sa dohodnú osobne."],
-        "imageAlts": ["Predajný príves ASEA v celkovom vonkajšom pohľade", "Bočný pohľad na predajný príves ASEA", "Interiér predajného prívesu ASEA", "Detail vybavenia predajného prívesu ASEA"],
+        "imageAlts": ["Štandardný predajný príves s otvoreným predajným oknom", "Pohľad spredu so vstupnými dverami", "Pohľad zboku so zatvoreným oknom", "Interiér s pracovnými plochami", "Šikmý pohľad na zatvorený príves"],
         "seoTitle": "Predajný príves na mieru | ASEA",
         "seoDescription": "Objavte osvedčený predajný príves ASEA s osobným poradenstvom a individuálne dohodnutým vybavením."
       }

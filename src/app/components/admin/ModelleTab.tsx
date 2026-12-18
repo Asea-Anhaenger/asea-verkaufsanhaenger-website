@@ -248,7 +248,7 @@ export function ModelleTab() {
                   </label>
                   <p className="mb-3 text-xs text-gray-500">Bild 1 ist das Hauptbild auf der Modellübersicht. Die Nummern entsprechen der Reihenfolge auf der Website.</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {Array.from({ length: 4 }, (_, index) => (
+                    {Array.from({ length: Math.max(4, draft.images?.length ?? 0) }, (_, index) => (
                       <div key={index} className="rounded-lg border border-gray-200 bg-gray-50/70 p-2.5">
                         <div className="mb-2 flex items-center justify-between">
                           <span className="text-xs font-semibold text-[#2f2f2d]">Bild {index + 1}</span>
