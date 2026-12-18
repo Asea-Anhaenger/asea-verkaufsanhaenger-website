@@ -70,7 +70,9 @@ export function AboutPage() {
             >
               <div className="overflow-hidden rounded-lg">
                 <ImageWithFallback
-                  src="/images/models/verkaufsanhaenger/20240717_120058.jpg"
+                  src="/images/asea-anhaenger-waldburg.webp"
+                  width={1920}
+                  height={1000}
                   alt={t('about_story_image_alt')}
                   className="block h-auto w-full"
                 />
