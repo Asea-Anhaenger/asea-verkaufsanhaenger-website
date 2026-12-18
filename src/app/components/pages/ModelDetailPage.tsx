@@ -110,9 +110,9 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
               <h1 className="text-4xl lg:text-5xl text-[#2f2f2d] mb-3 font-bold">{model.name}</h1>
               <p className="text-xl text-[#77756f] mb-6">{model.shortDescription}</p>
               {model.price && (
-                <div className="gradient-primary inline-block px-8 py-4 rounded-2xl shadow-xl border border-[#b08a57]/30">
-                  <div className="text-sm font-semibold text-[#77756f] mb-1 uppercase tracking-wider">{t('detail_price_from')}</div>
-                  <div className="text-3xl text-[#2f2f2d] font-bold">{model.price}</div>
+                <div className="border-l-[3px] border-[#b08a57] bg-[#f6f3ed] px-5 py-4">
+                  <div className="mb-1 text-sm font-semibold text-[#57534b]">{t('detail_price_from')}</div>
+                  <div className="text-2xl font-bold leading-tight text-[#20201e] sm:text-3xl">{model.price}</div>
                 </div>
               )}
             </div>

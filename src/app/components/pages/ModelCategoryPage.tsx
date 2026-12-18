@@ -87,6 +87,11 @@ export function ModelCategoryPage({ category, onNavigate }: ModelCategoryPagePro
                       </div>
                     ))}
                   </dl>
+                  {model.slug === 'verkaufsanhaenger' && model.price && (
+                    <p className="mb-5 border-l-2 border-[#b08a57] pl-3 text-xl font-bold leading-snug text-[#242422]">
+                      {model.price}
+                    </p>
+                  )}
                   <Button asChild className="mt-auto w-full gradient-secondary text-white hover:shadow-lg">
                     <a
                       href={getModelPath(model.slug, lang)}

@@ -11,18 +11,21 @@ export function AboutPage() {
   const teamMembers = [
     {
       image: '/about-team-alfred-placeholder.png',
+      crop: 'translateY(-3%) scale(1.11)',
       nameKey: 'about_team_member1_name' as const,
       roleKey: 'about_team_member1_role' as const,
       descKey: 'about_team_member1_desc' as const,
     },
     {
       image: '/about-team-lukas-placeholder.png',
+      crop: 'translate(-11%, -3%) scale(1.32)',
       nameKey: 'about_team_member3_name' as const,
       roleKey: 'about_team_member3_role' as const,
       descKey: 'about_team_member3_desc' as const,
     },
     {
       image: '/about-team-sarah-placeholder.png',
+      crop: 'translate(-13%, -3%) scale(1.36)',
       nameKey: 'about_team_member4_name' as const,
       roleKey: 'about_team_member4_role' as const,
       descKey: 'about_team_member4_desc' as const,
@@ -64,12 +67,11 @@ export function AboutPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="rounded-2xl overflow-hidden shadow-2xl relative group">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#b08a57]/20 to-transparent z-10" />
+              <div className="overflow-hidden rounded-lg">
                 <ImageWithFallback
-                  src="https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-85.jpg"
+                  src="/images/models/verkaufsanhaenger/20240717_120058.jpg"
                   alt={t('about_story_image_alt')}
-                  className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
+                  className="block h-auto w-full"
                 />
               </div>
             </motion.div>
@@ -93,13 +95,14 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+          <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3 lg:gap-x-10">
             {teamMembers.map((member) => (
               <article key={member.nameKey} className="text-center">
-                <div className="mx-auto h-44 w-44 overflow-hidden rounded-full bg-[#e8e1d6] md:h-52 md:w-52 lg:h-56 lg:w-56">
+                <div className="mx-auto aspect-square w-full max-w-44 overflow-hidden rounded-full bg-[#e8e1d6] lg:max-w-56">
                   <ImageWithFallback
                     src={member.image}
                     alt={t(member.nameKey)}
+                    style={{ transform: member.crop }}
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -118,11 +121,11 @@ export function AboutPage() {
           </div>
 
           <div className="mt-14 overflow-hidden rounded-md bg-[#e8e1d6] md:mt-20">
-            <div className="aspect-[4/3] sm:aspect-[16/6] md:aspect-[24/7]">
+            <div className="relative aspect-[5/2] sm:aspect-[3/1] lg:aspect-[4/1]">
               <ImageWithFallback
                 src="/about-team-group-placeholder.png"
                 alt={t('about_team_group_alt')}
-                className="h-full w-full object-cover"
+                className="absolute inset-x-0 bottom-0 h-[111%] w-full object-cover object-bottom"
               />
             </div>
           </div>
