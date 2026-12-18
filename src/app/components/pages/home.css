@@ -95,7 +95,7 @@
 }
 
 .home-link:hover, .home-models article:hover .home-link { color: #875e2e; }
-.home-cover .home-link:hover, .home-contact .home-link:hover { color: #f3d9ae; }
+.home-cover .home-link:hover { color: #f3d9ae; }
 .home-solid:hover { background: #f5e8d4; }
 
 .home-section { padding-block: 76px 88px; }
@@ -122,7 +122,7 @@
 .home-reviews .polaroid-review-card > div:last-child > div:last-child { margin-top: 10px; padding-top: 8px; }
 .home-reviews .home-heading:last-child { margin-bottom: 0; }
 
-.home-craft, .home-contact .home-wrap {
+.home-craft {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 8%;
@@ -155,8 +155,6 @@
 .home-feature[open] summary svg { transform: rotate(45deg); }
 .home-feature[open] summary, .home-feature summary:hover { color: #80603b; }
 .home-feature p { margin: 0 0 22px; max-width: 62ch; }
-.home-contact { background: #282d2e; color: white; }
-.home-contact p { color: #eeeae2; font-size: 18px; line-height: 1.65; margin-bottom: 24px; }
 
 @media (max-width: 1199px) {
   .home-lead h1 { font-size: 60px; }
@@ -170,8 +168,7 @@
   .home-models article { display: grid; grid-template-columns: 42% 1fr; column-gap: 24px; justify-items: start; }
   .home-models img { grid-row: span 3; align-self: center; }
   .home-models h3 { margin-top: 0; }
-  .home-craft, .home-contact .home-wrap { gap: 32px; }
-  .home-contact .home-wrap { grid-template-columns: 1fr; }
+  .home-craft { gap: 32px; }
   .home-actions { gap: 12px 22px; }
 }
 
@@ -192,12 +189,11 @@
   .home-models article { display: flex; }
   .home-models h3 { margin-top: 16px; font-size: 23px; }
   .home-models p { margin-bottom: 8px; }
-  .home-craft, .home-contact .home-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .home-craft { grid-template-columns: 1fr; gap: 22px; }
   .home-promises { font-size: 20px; margin-top: 12px; }
   .home-feature summary { font-size: 17px; }
   .home-reviews .home-section { padding-block: 36px; }
   .home-reviews .home-heading h2 { font-size: 27px; }
-  .home-contact p { font-size: 16px; }
 }
 
 @media (max-width: 389px) {
