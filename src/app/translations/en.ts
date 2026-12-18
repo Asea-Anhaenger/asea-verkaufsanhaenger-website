@@ -136,7 +136,7 @@ export const en = {
   about_team_member4_role: "Marketing & Social Media",
   about_team_member4_desc: "Communication, content and public presence.",
   image_ai_generated: 'AI-generated',
-  about_team_group_alt: 'ASEA team in front of sales trailers',
+  about_team_group_alt: 'Four ASEA team members in black polo shirts',
   about_team_group_eyebrow: 'Moving more together',
   about_team_group_title: 'A strong team for your projects.',
   about_team_group_desc: "As a family-run business, we work with clear responsibilities, direct contact and one shared goal: finding a suitable solution for your project.",

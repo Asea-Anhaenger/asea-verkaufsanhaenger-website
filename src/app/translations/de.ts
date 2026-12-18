@@ -136,7 +136,7 @@ export const de = {
   about_team_member4_role: "Marketing & Social Media",
   about_team_member4_desc: "Kommunikation, Inhalte und Außenauftritt.",
   image_ai_generated: 'KI-generiert',
-  about_team_group_alt: 'ASEA Team vor Verkaufsanhängern',
+  about_team_group_alt: 'Das vierköpfige ASEA-Team in schwarzen Poloshirts',
   about_team_group_eyebrow: 'Gemeinsam mehr bewegen',
   about_team_group_title: 'Ein starkes Team für Ihre Projekte.',
   about_team_group_desc: "Als Familienbetrieb arbeiten wir mit klaren Zuständigkeiten, direktem Kontakt und einem gemeinsamen Anspruch: eine passende Lösung für Ihr Projekt zu finden.",

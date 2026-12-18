@@ -1,10 +1,10 @@
 import { useLanguage } from '../context/LanguageContext';
 
 const generatedImages = new Set([
-  '/about-team-alfred-placeholder.png',
-  '/about-team-lukas-placeholder.png',
-  '/about-team-sarah-placeholder.png',
-  '/about-team-group-placeholder.png',
+  '/images/asea-team-alfred.png',
+  '/images/asea-team-alexander.png',
+  '/images/asea-team-sophie.png',
+  '/images/asea-team-gruppe.png',
   ...['open', 'front', 'side', 'interior', 'rear'].map(
     view => `/images/models/verkaufsanhaenger/standard-${view}.png`,
   ),

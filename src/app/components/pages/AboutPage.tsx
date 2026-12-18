@@ -11,22 +11,22 @@ export function AboutPage() {
 
   const teamMembers = [
     {
-      image: '/about-team-alfred-placeholder.png',
-      crop: 'translateY(-3%) scale(1.11)',
+      image: '/images/asea-team-alfred.png',
+      position: 'center 14%',
       nameKey: 'about_team_member1_name' as const,
       roleKey: 'about_team_member1_role' as const,
       descKey: 'about_team_member1_desc' as const,
     },
     {
-      image: '/about-team-lukas-placeholder.png',
-      crop: 'translate(-11%, -3%) scale(1.32)',
+      image: '/images/asea-team-alexander.png',
+      position: 'center 25%',
       nameKey: 'about_team_member3_name' as const,
       roleKey: 'about_team_member3_role' as const,
       descKey: 'about_team_member3_desc' as const,
     },
     {
-      image: '/about-team-sarah-placeholder.png',
-      crop: 'translate(-13%, -3%) scale(1.36)',
+      image: '/images/asea-team-sophie.png',
+      position: 'center 25%',
       nameKey: 'about_team_member4_name' as const,
       roleKey: 'about_team_member4_role' as const,
       descKey: 'about_team_member4_desc' as const,
@@ -105,7 +105,7 @@ export function AboutPage() {
                   <ImageWithFallback
                     src={member.image}
                     alt={t(member.nameKey)}
-                    style={{ transform: member.crop }}
+                    style={{ objectPosition: member.position }}
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -124,15 +124,15 @@ export function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-14 overflow-hidden rounded-md bg-[#e8e1d6] md:mt-20">
-            <div className="relative aspect-[5/2] sm:aspect-[3/1] lg:aspect-[4/1]">
-              <ImageWithFallback
-                src="/about-team-group-placeholder.png"
-                alt={t('about_team_group_alt')}
-                className="absolute inset-x-0 bottom-0 h-[111%] w-full object-cover object-bottom"
-              />
-              <ImageCredit src="/about-team-group-placeholder.png" />
-            </div>
+          <div className="relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-md bg-white md:mt-20">
+            <ImageWithFallback
+              src="/images/asea-team-gruppe.png"
+              alt={t('about_team_group_alt')}
+              width={1536}
+              height={1024}
+              className="block h-auto w-full"
+            />
+            <ImageCredit src="/images/asea-team-gruppe.png" />
           </div>
 
           <div className="mt-10 grid gap-6 md:mt-12 lg:grid-cols-[0.34fr_0.66fr] lg:items-start lg:gap-12">
