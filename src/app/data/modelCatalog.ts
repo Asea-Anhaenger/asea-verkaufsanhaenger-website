@@ -199,7 +199,9 @@ export function buildPublicModels(
         category: entry.category,
         configurable: entry.configurable === true,
         referenceModelName: entry.referenceModelName,
-        name: adminModel.name || localized.name,
+        name: lang === 'de' && entry.slug === 'verkaufsanhaenger' && adminModel.name?.trim() === 'Verkaufsanhänger'
+          ? localized.name
+          : adminModel.name || localized.name,
         description: adminModel.description || localized.description,
         shortDescription: adminModel.shortDescription ?? localized.shortDescription,
         image: images[0] ?? adminModel.imageUrl,
