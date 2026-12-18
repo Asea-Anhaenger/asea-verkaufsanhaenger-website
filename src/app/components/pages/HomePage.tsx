@@ -58,7 +58,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      <section className="home-wrap home-section">
+      <section className="home-wrap home-section home-catalog">
         <div className="home-heading">
           <h2>{t('home_models_title')}</h2>
           <button type="button" className="home-link" onClick={() => onNavigate('models')}>
@@ -176,7 +176,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#1c1c1a] py-16 text-white md:py-24">
+      <section className="home-contact relative overflow-hidden bg-[#1c1c1a] py-16 text-white md:py-24">
         <div className="absolute inset-x-0 top-0 h-1 bg-[#b08a57]" />
         <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
           <div className="grid items-center gap-8 md:gap-12 lg:grid-cols-[1fr_auto]">
