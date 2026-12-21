@@ -17,10 +17,8 @@ const TABS = [
 ];
 
 export function AdminHeader({ activeTab, setActiveTab, onNavigate, onLogout }: AdminHeaderProps) {
-  const { references, contactRequests } = useAdminData();
-  const newEntriesCount =
-    references.filter((reference) => reference.status === 'pending').length +
-    contactRequests.filter((request) => request.status === 'new' && !request.isRead).length;
+  const { references } = useAdminData();
+  const newEntriesCount = references.filter((reference) => reference.status === 'pending').length;
 
   return (
     <header
