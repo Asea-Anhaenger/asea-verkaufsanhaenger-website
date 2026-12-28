@@ -879,7 +879,7 @@ function AppInner() {
           onNavigate={handleNavigate}
         />
       )}
-      {statisticsAllowed && (
+      {statisticsAllowed && import.meta.env.MODE !== 'cloudflare' && (
         <>
           <VercelAnalytics beforeSend={filterPublicVercelAnalyticsEvent} />
           <SpeedInsights beforeSend={filterPublicVercelEvent} />
