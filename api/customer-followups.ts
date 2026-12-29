@@ -462,14 +462,12 @@ export function buildFollowupEmail(
   };
 }
 
-export async function sendEmail({
-  testKey,
+async function sendEmail({
   to,
   subject,
   html,
   text,
 }: {
-  testKey?: string;
   to: string;
   subject: string;
   html: string;
@@ -487,7 +485,6 @@ export async function sendEmail({
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      ...(testKey ? {'Idempotency-Key': testKey} : {}),
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
