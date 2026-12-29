@@ -52,14 +52,24 @@ async function serve(request, env) {
   return response.status === 404 && !path.includes('.') ? asset('/index.html') : response;
 }
 
+function previewAuthorized(request, env) {
+  const auth = request.headers.get('authorization') || '';
+  const expected = env.PREVIEW_PASSWORD && 'Basic ' + btoa('asea:' + env.PREVIEW_PASSWORD);
+  return expected && /^Basic [A-Za-z0-9+/]+=*$/.test(auth) && auth.length === expected.length &&
+    crypto.subtle.timingSafeEqual(new TextEncoder().encode(auth), new TextEncoder().encode(expected));
+}
+
 export default {
   async fetch(request, env) {
-    const path = new URL(request.url).pathname;
-    // Fail closed until the test password has been set in Cloudflare.
-    const auth = request.headers.get('authorization') || '';
-    const expected = env.PREVIEW_PASSWORD && 'Basic ' + btoa('asea:' + env.PREVIEW_PASSWORD);
-    if (!expected || !/^Basic [A-Za-z0-9+/]+=*$/.test(auth) || auth.length !== expected.length ||
-        !crypto.subtle.timingSafeEqual(new TextEncoder().encode(auth), new TextEncoder().encode(expected))) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const preview = url.hostname !== 'asea-anhaenger.com';
+    if (url.hostname === 'www.asea-anhaenger.com' || (!preview && url.protocol !== 'https:')) {
+      url.host = 'asea-anhaenger.com';
+      url.protocol = 'https:';
+      return Response.redirect(url, 308);
+    }
+    if (preview && !previewAuthorized(request, env)) {
       return new Response(null, {status: 401, headers: {'WWW-Authenticate': 'Basic realm="ASEA Preview"'}});
     }
     const result = await serve(request, env);
@@ -69,8 +79,10 @@ export default {
         for (const {key, value} of rule.headers) response.headers.set(key, value);
       }
     }
-    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    response.headers.set('Cache-Control', 'private, no-store');
+    if (preview || /^\/(?:api|admin|bewertung|bewertung-abmelden|review|review-unsubscribe|seo)(?:\/|$)/i.test(path)) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      response.headers.set('Cache-Control', 'private, no-store');
+    }
     return response;
   },
   async scheduled(event, env) {
