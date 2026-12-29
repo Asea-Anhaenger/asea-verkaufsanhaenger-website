@@ -46,6 +46,13 @@ it.each([['17 3 * * *', '/api/keep-supabase-awake'], ['31 4 * * *', '/api/custom
   expect(request.headers.get('authorization')).toBe('Bearer test');
 });
 
+it('reports partial mail failures as a failed scheduled run', async () => {
+  handleAsNodeRequest.mockReset().mockResolvedValueOnce(new Response('{}', {status: 207}));
+  await expect(worker.scheduled({cron: '31 4 * * *'}, {
+    ENABLE_CRONS: 'true', CRON_SECRET: 'test',
+  })).rejects.toThrow('Scheduled job failed: 207');
+});
+
 it.each(['/', '/bewertungen', '/en/modelle', '/sk/kontakt'])('allows public indexing: %s', async path => {
   const res = await visit(path);
   expect(res.status).toBe(200);

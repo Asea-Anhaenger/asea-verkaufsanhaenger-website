@@ -116,6 +116,6 @@ export default {
     const result = await handleAsNodeRequest(8080, new Request('https://internal' + job.path, {
       headers: {authorization: 'Bearer ' + env.CRON_SECRET},
     }));
-    if (!result.ok) throw new Error('Scheduled job failed: ' + result.status);
+    if (result.status !== 200) throw new Error('Scheduled job failed: ' + result.status);
   },
 };

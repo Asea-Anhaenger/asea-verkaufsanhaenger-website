@@ -463,11 +463,13 @@ export function buildFollowupEmail(
 }
 
 async function sendEmail({
+  idempotencyKey,
   to,
   subject,
   html,
   text,
 }: {
+  idempotencyKey: string;
   to: string;
   subject: string;
   html: string;
@@ -485,6 +487,7 @@ async function sendEmail({
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
+      'Idempotency-Key': idempotencyKey,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -569,19 +572,21 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       const reviewTokenHash = hashToken(reviewToken);
       const unsubscribeTokenHash = hashToken(unsubscribeToken);
 
+      let accepted = false;
       try {
         const { data: stillAllowed, error: verifyError } = await supabase.rpc('verify_customer_reminder_claim', {
           p_customer_id: reminder.customer_id,
           p_stage: reminder.reminder_stage,
         });
 
-        if (verifyError || !stillAllowed) {
+        if (verifyError) throw new Error('verify_failed');
+        if (!stillAllowed) {
           skipped += 1;
           await supabase.rpc('record_customer_reminder_result', {
             p_customer_id: reminder.customer_id,
             p_stage: reminder.reminder_stage,
             p_status: 'skipped',
-            p_error_code: verifyError ? 'verify_failed' : 'stopped_before_send',
+            p_error_code: 'stopped_before_send',
           });
           continue;
         }
@@ -603,18 +608,26 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
         const email = buildFollowupEmail(reminder, siteUrl, reviewToken, unsubscribeToken);
         await sendEmail({
+          idempotencyKey: `review/${reminder.customer_id}/${reminder.purchase_date}/${reminder.reminder_stage}`,
           to: reminder.customer_email,
           subject: email.subject,
           html: email.html,
           text: email.text,
         });
 
-        await supabase.rpc('record_customer_reminder_result', {
-          p_customer_id: reminder.customer_id,
-          p_stage: reminder.reminder_stage,
-          p_status: 'sent',
-          p_error_code: null,
-        });
+        accepted = true;
+        // After provider acceptance, retry only the database acknowledgment.
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const result = await supabase.rpc('record_customer_reminder_result', {
+            p_customer_id: reminder.customer_id,
+            p_stage: reminder.reminder_stage,
+            p_status: 'sent',
+            p_error_code: null,
+          });
+          if (!result.error && result.data === true) break;
+          if (attempt === 2) throw new Error('sent_status_unconfirmed');
+          await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+        }
         sent += 1;
       } catch (error) {
         failed += 1;
@@ -636,6 +649,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           error_message: safeError.error_message,
         });
 
+        if (accepted) continue;
         await supabase.rpc('record_customer_reminder_result', {
           p_customer_id: reminder.customer_id,
           p_stage: reminder.reminder_stage,
