@@ -75,7 +75,9 @@ export function validateConfigurationRequest(value: unknown): ValidatedConfigura
   const message = cleanText(body.message, 5000);
   const pdfFileName = sanitizePdfFileName(body.pdfFileName);
 
-  if (!firstName || !lastName || !EMAIL_PATTERN.test(email)) throw new Error('invalid_customer');
+  if (!firstName || !lastName || /[\r\n\0]/.test(firstName + lastName + email) || !EMAIL_PATTERN.test(email)) {
+    throw new Error('invalid_customer');
+  }
   if (typeof body.pdfDataUrl !== 'string') throw new Error('invalid_pdf');
 
   const match = /^data:application\/pdf(?:;filename=[^;]+)?;base64,([a-zA-Z0-9+/=]+)$/i.exec(body.pdfDataUrl);

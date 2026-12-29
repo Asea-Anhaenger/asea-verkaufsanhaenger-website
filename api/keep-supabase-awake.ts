@@ -25,7 +25,7 @@ function getEnv(name: string) {
   return process.env[name]?.trim() ?? '';
 }
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
+export default async function handler(req: IncomingMessage, res: ServerResponse, publicBuildKey = '') {
   const isHeadRequest = req.method === 'HEAD';
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -50,7 +50,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   const supabaseUrl = getEnv('SUPABASE_URL') || getEnv('VITE_SUPABASE_URL');
-  const supabaseAnonKey = getEnv('SUPABASE_ANON_KEY') || getEnv('VITE_SUPABASE_ANON_KEY');
+  const supabaseAnonKey = getEnv('SUPABASE_ANON_KEY') || getEnv('VITE_SUPABASE_ANON_KEY') || publicBuildKey;
 
   if (!supabaseUrl || !supabaseAnonKey) {
     console.error('Supabase keepalive failed: Supabase environment variables are missing.');

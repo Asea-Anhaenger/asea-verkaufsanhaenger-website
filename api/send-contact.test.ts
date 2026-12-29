@@ -29,6 +29,10 @@ function createResponse() {
 }
 
 describe('contact Resend function', () => {
+  it('rejects line breaks in the email subject', () => {
+    expect(() => validateContactEmailRequest({ ...validRequest(), subject: 'Test\nTest' })).toThrow();
+  });
+
   beforeEach(() => {
     vi.stubEnv('RESEND_API_KEY', 're_test');
     vi.stubEnv('CONFIGURATOR_FROM_EMAIL', 'ASEA <office@example.at>');

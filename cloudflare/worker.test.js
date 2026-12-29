@@ -1,6 +1,8 @@
 import { expect, it, vi } from 'vitest';
 import worker from './worker.js';
+import { handleAsNodeRequest } from 'cloudflare:node';
 
+vi.mock('./public-key.generated.json', () => ({default: {key: 'test'}}));
 vi.mock('cloudflare:node', () => ({ handleAsNodeRequest: vi.fn() }));
 vi.mock('node:http', () => ({ createServer: () => ({ listen() {} }) }));
 
@@ -9,6 +11,40 @@ function visit(path, host = 'asea-anhaenger.com') {
     ASSETS: { fetch: async req => new Response(new URL(req.url).pathname) },
   });
 }
+
+it.each(['/.env', '/%2eenv.local', '/folder/.git/config', '/backup.sql', '/package.json', '/bundle.js.map'])('blocks %s before serving assets', async path => {
+  expect((await visit(path)).status).toBe(404);
+});
+
+it.each(['/api/send-contact', '/api/send-configuration'])('checks origin, JSON and request limits for %s', async path => {
+  const limit = vi.fn().mockResolvedValueOnce({success: true}).mockResolvedValueOnce({success: false});
+  const origin = 'https://asea-anhaenger.com';
+  const post = headers => worker.fetch(new Request(origin + path, {
+    method: 'POST', headers: {origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1', ...headers},
+  }), {FORM_LIMIT: {limit}});
+  handleAsNodeRequest.mockReset().mockResolvedValueOnce(new Response('ok'));
+  expect((await post({origin: 'https://other.invalid'})).status).toBe(403);
+  expect((await post({'Content-Type': 'text/plain'})).status).toBe(415);
+  expect((await post({})).status).toBe(200);
+  const blocked = await post({});
+  expect(blocked.status).toBe(429);
+  expect(blocked.headers.get('Retry-After')).toBe('60');
+  expect(limit).toHaveBeenCalledWith({key: '192.0.2.1'});
+  expect(handleAsNodeRequest).toHaveBeenCalledTimes(1);
+});
+
+it.each([['17 3 * * *', '/api/keep-supabase-awake'], ['31 4 * * *', '/api/customer-followups']])('isolates the scheduled job %s', async (cron, path) => {
+  handleAsNodeRequest.mockReset().mockResolvedValueOnce(new Response('ok'));
+  expect((await visit(path)).status).toBe(404);
+  await worker.scheduled({cron}, {ENABLE_CRONS: 'false', CRON_SECRET: 'test'});
+  await expect(worker.scheduled({cron}, {ENABLE_CRONS: 'true'})).rejects.toThrow('Missing CRON_SECRET');
+  expect(handleAsNodeRequest).not.toHaveBeenCalled();
+  await worker.scheduled({cron}, {ENABLE_CRONS: 'true', CRON_SECRET: 'test'});
+  expect(handleAsNodeRequest).toHaveBeenCalledTimes(1);
+  const request = handleAsNodeRequest.mock.calls[0][1];
+  expect(request.url).toBe('https://internal' + path);
+  expect(request.headers.get('authorization')).toBe('Bearer test');
+});
 
 it.each(['/', '/bewertungen', '/en/modelle', '/sk/kontakt'])('allows public indexing: %s', async path => {
   const res = await visit(path);

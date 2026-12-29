@@ -5,6 +5,7 @@ import configuration from '../api/send-configuration.ts';
 import followups from '../api/customer-followups.ts';
 import keepAwake from '../api/keep-supabase-awake.ts';
 import config from '../vercel.json';
+import publicKey from './public-key.generated.json';
 
 const forms = new Map([
   ['/api/send-contact', contact],
@@ -12,7 +13,7 @@ const forms = new Map([
 ]);
 const jobs = new Map([
   ['/api/customer-followups', followups],
-  ['/api/keep-supabase-awake', keepAwake],
+  ['/api/keep-supabase-awake', (req, res) => keepAwake(req, res, publicKey.key)],
 ]);
 
 // Only scheduled events may reach the jobs, never a public HTTP request.
@@ -32,7 +33,29 @@ const routes = config.rewrites.filter(r => r.destination.startsWith('/seo/'))
 async function serve(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
+  let decoded;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    return new Response(null, {status: 400});
+  }
+  // Never send internal files or the SPA fallback for private paths.
+  if (/(?:^|[\\/])\.(?!well-known(?:\/|$))|\.(?:map|pem|key|sql|bak)$/i.test(decoded) ||
+      /^\/(?:wrangler\.jsonc|vercel\.json|package(?:-lock)?\.json)$/i.test(decoded)) {
+    return new Response(null, {status: 404});
+  }
   if (forms.has(path)) {
+    if (request.method === 'POST') {
+      const origin = request.headers.get('Origin');
+      if (origin && origin !== url.origin) return new Response(null, {status: 403});
+      if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '')) {
+        return new Response(null, {status: 415});
+      }
+      const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+      if (!(await env.FORM_LIMIT.limit({key})).success) {
+        return new Response(null, {status: 429, headers: {'Retry-After': '60'}});
+      }
+    }
     url.search = '';
     url.pathname = path;
     return handleAsNodeRequest(8080, new Request(url, request));
@@ -86,7 +109,8 @@ export default {
     return response;
   },
   async scheduled(event, env) {
-    if (env.ENABLE_CRONS !== 'true' || !env.CRON_SECRET) return;
+    if (env.ENABLE_CRONS !== 'true') return;
+    if (!env.CRON_SECRET) throw new Error('Missing CRON_SECRET');
     const job = config.crons.find(j => j.schedule === event.cron);
     if (!job || !jobs.has(job.path)) throw new Error('Unknown job');
     const result = await handleAsNodeRequest(8080, new Request('https://internal' + job.path, {

@@ -37,6 +37,10 @@ function createResponse() {
 }
 
 describe('configurator Resend function', () => {
+  it('rejects line breaks in names used in the email subject', () => {
+    expect(() => validateConfigurationRequest({ ...validRequest(), lastName: 'Test\r\nTest' })).toThrow();
+  });
+
   beforeEach(() => {
     vi.stubEnv('RESEND_API_KEY', 're_test');
     vi.stubEnv('FOLLOWUP_FROM_EMAIL', 'ASEA <noreply@example.at>');

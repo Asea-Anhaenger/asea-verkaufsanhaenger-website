@@ -1,6 +1,10 @@
 {
   "name": "asea-preview",
   "main": "cloudflare/worker.js",
+  "build": { "command": "node scripts/prepare-worker.mjs" },
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "417031", "simple": { "limit": 5, "period": 60 } }
+  ],
   "compatibility_date": "2026-01-15",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,

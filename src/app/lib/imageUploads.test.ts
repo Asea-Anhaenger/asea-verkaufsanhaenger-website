@@ -1,11 +1,27 @@
-import { describe, expect, it } from 'vitest';
-import { ImageValidationError, MAX_IMAGE_UPLOAD_SIZE, validateImageFile } from './imageUploads';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ImageValidationError, MAX_IMAGE_UPLOAD_SIZE, validateImageContent, validateImageFile } from './imageUploads';
 
 function createFile(name: string, type: string, size = 1024) {
   return new File([new Uint8Array(size)], name, { type });
 }
 
 describe('image upload validation', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('rejects conflicting extensions, types and file signatures', async () => {
+    expect(() => validateImageFile(createFile('wrong.png', 'image/jpeg'))).toThrow(ImageValidationError);
+    await expect(validateImageContent(createFile('empty.jpg', 'image/jpeg'))).rejects.toThrow(ImageValidationError);
+    await expect(validateImageContent(new File(['GIF89a'], 'wrong.png'))).rejects.toThrow(ImageValidationError);
+  });
+
+  it('requires successful decoding even when the file signature matches', async () => {
+    const decode = vi.fn().mockRejectedValueOnce(new Error('corrupt')).mockResolvedValueOnce(undefined);
+    vi.stubGlobal('Image', class { decode = decode; });
+    const file = new File(['RIFF1234WEBP'], 'photo.webp');
+    await expect(validateImageContent(file)).rejects.toThrow(ImageValidationError);
+    await expect(validateImageContent(file)).resolves.toBe('image/webp');
+  });
+
   it('accepts JPG images', () => {
     expect(() => validateImageFile(createFile('review.jpg', 'image/jpeg'))).not.toThrow();
   });

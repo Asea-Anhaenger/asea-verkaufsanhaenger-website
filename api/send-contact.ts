@@ -62,7 +62,9 @@ export function validateContactEmailRequest(value: unknown): ContactEmailRequest
   };
 
   if (request.name.length < 2 || !EMAIL_PATTERN.test(request.email)) throw new Error('invalid_customer');
-  if (request.subject.length < 3 || request.message.length < 10) throw new Error('invalid_message');
+  if (/[\r\n\0]/.test(request.subject + request.email) || request.subject.length < 3 || request.message.length < 10) {
+    throw new Error('invalid_message');
+  }
   return request;
 }
 

@@ -47,7 +47,8 @@ export function validateImageFile(file: File) {
   const hasAcceptedExtension = ACCEPTED_IMAGE_EXTENSIONS.includes(extension);
   const hasUnknownMimeType = !file.type;
 
-  if (!hasAcceptedMimeType && !(hasUnknownMimeType && hasAcceptedExtension)) {
+  if (!hasAcceptedExtension || (!hasUnknownMimeType &&
+      (!hasAcceptedMimeType || EXTENSION_BY_MIME_TYPE[file.type] !== (extension === 'jpeg' ? 'jpg' : extension)))) {
     throw new ImageValidationError('image_upload_invalid_type');
   }
 
@@ -56,19 +57,46 @@ export function validateImageFile(file: File) {
   }
 }
 
+export async function validateImageContent(file: File) {
+  validateImageFile(file);
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const header = String.fromCharCode(...bytes);
+  const mime = header.startsWith('\xff\xd8\xff') ? 'image/jpeg'
+    : header.startsWith('\x89PNG\r\n\x1a\n') ? 'image/png'
+    : /^GIF8[79]a/.test(header) ? 'image/gif'
+    : header.startsWith('RIFF') && header.slice(8) === 'WEBP' ? 'image/webp'
+    : '';
+  const extension = file.name.split('.').pop()?.toLowerCase();
+  if (!mime || EXTENSION_BY_MIME_TYPE[mime] !== (extension === 'jpeg' ? 'jpg' : extension)) {
+    throw new ImageValidationError('image_upload_invalid_type');
+  }
+
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+  } catch {
+    throw new ImageValidationError('image_upload_invalid_type');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  return mime;
+}
+
 export async function uploadImageFile(file: File, folder: ImageUploadFolder) {
   if (!isSupabaseConfigured || !supabase) {
     throw new Error('image_upload_error');
   }
 
-  validateImageFile(file);
+  const contentType = await validateImageContent(file);
 
   const path = createUploadPath(file, folder);
   const { error } = await supabase.storage
     .from(ASEA_UPLOADS_BUCKET)
     .upload(path, file, {
       cacheControl: '31536000',
-      contentType: file.type,
+      contentType,
       upsert: false,
     });
 
