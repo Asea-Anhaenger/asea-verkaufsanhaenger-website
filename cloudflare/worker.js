@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { handleAsNodeRequest } from 'cloudflare:node';
 import contact from '../api/send-contact.ts';
 import configuration from '../api/send-configuration.ts';
-import followups from '../api/customer-followups.ts';
+import followups, {buildFollowupEmail, sendEmail} from '../api/customer-followups.ts';
 import keepAwake from '../api/keep-supabase-awake.ts';
 import config from '../vercel.json';
 
@@ -74,6 +74,19 @@ export default {
     return response;
   },
   async scheduled(event, env) {
+    if (event.cron === '* * * * *') {
+      if (event.scheduledTime < Date.parse('2026-12-29T11:59Z') ||
+          event.scheduledTime >= Date.parse('2026-12-29T12:20Z') ||
+          !env.PREVIEW_PASSWORD || !env.CRON_SECRET || env.ENABLE_CRONS !== 'false') return;
+      const to = 'asea.verwaltung@gmail.com';
+      const email = buildFollowupEmail({
+        customer_id: 0, customer_email: to, customer_name: 'ASEA Test',
+        preferred_language: 'de', purchased_item: 'Testanhänger',
+        purchase_date: '2026-10-29', reminder_stage: 'two_month'
+      }, 'https://example.invalid', 'test', 'test');
+      return sendEmail({...email, to, subject: '[Cloudflare-Test] ' + email.subject,
+        testKey: 'asea-preview-review-20261229-01'});
+    }
     if (env.ENABLE_CRONS !== 'true' || !env.CRON_SECRET) return;
     const job = config.crons.find(j => j.schedule === event.cron);
     if (!job || !jobs.has(job.path)) throw new Error('Unknown job');
