@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import worker from './worker.js';
 import { handleAsNodeRequest } from 'cloudflare:node';
 
@@ -44,6 +45,19 @@ it.each([['17 3 * * *', '/api/keep-supabase-awake'], ['31 4 * * *', '/api/custom
   const request = handleAsNodeRequest.mock.calls[0][1];
   expect(request.url).toBe('https://internal' + path);
   expect(request.headers.get('authorization')).toBe('Bearer test');
+});
+
+it('routes the configured Cloudflare triggers to one daily read and one daily review run', async () => {
+  const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
+  expect(config.triggers.crons.slice().sort()).toEqual(['17 3 * * *', '31 4 * * *']);
+  handleAsNodeRequest.mockReset().mockImplementation(async () => new Response('{}'));
+  for (const cron of config.triggers.crons.slice().sort()) {
+    await worker.scheduled({cron}, {...config.vars, CRON_SECRET: 'test'});
+  }
+  expect(handleAsNodeRequest.mock.calls.map(([, req]) => new URL(req.url).pathname)).toEqual([
+    '/api/keep-supabase-awake',
+    '/api/customer-followups',
+  ]);
 });
 
 it('reports partial mail failures as a failed scheduled run', async () => {

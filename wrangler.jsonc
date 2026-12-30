@@ -16,6 +16,6 @@
     "html_handling": "none"
   },
   "keep_vars": true,
-  "vars": { "ENABLE_CRONS": "false" },
+  "vars": { "ENABLE_CRONS": "true" },
   "triggers": { "crons": ["17 3 * * *", "31 4 * * *"] }
 }
