@@ -1,3 +1,4 @@
+import { getLocalizedPath } from '../../lib/siteRoutes';
 import { useEffect, useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, MessageCircle } from 'lucide-react';
 import { Button } from '../ui/button';
@@ -26,7 +27,7 @@ function getContactErrorDetails(error: unknown) {
 }
 
 export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; onNavigate?: (page: string) => void }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { submitContactRequest } = useAdminData();
   const [formData, setFormData] = useState({
     name: '',
@@ -107,7 +108,7 @@ export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; on
             <div>
               <div className="mb-8">
                 <h1 className="text-3xl lg:text-4xl text-[#2f2f2d] mb-4">{t('contact_form_title')}</h1>
-                <p className="text-[#77756f] leading-relaxed">{t('contact_form_subtitle')}</p>
+                <p className="text-[#55524c] leading-relaxed">{t('contact_form_subtitle')}</p>
               </div>
 
               {submitted ? (
@@ -261,13 +262,7 @@ export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; on
 
                   <p className="text-sm text-[#77756f]">
                     {t('contact_privacy_notice')}{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate?.('privacy')}
-                      className="font-medium text-[#9a7445] underline underline-offset-4"
-                    >
-                      {t('footer_privacy')}
-                    </button>
+                    <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{t('footer_privacy')}</a>
                   </p>
 
                   <Button
@@ -300,7 +295,7 @@ export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; on
             <div>
               <div className="mb-6">
                 <h2 className="text-3xl lg:text-4xl text-[#2f2f2d] mb-4">{t('contact_map_title')}</h2>
-                <p className="text-[#77756f] leading-relaxed">{t('contact_map_desc')}</p>
+                <p className="text-[#55524c] leading-relaxed">{t('contact_map_desc')}</p>
               </div>
 
               <div className="rounded-xl overflow-hidden shadow-md h-80 mb-6">
@@ -361,8 +356,8 @@ export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; on
                 <Mail className="text-[#b08a57]" size={24} />
               </div>
               <h3 className="text-lg text-[#2f2f2d] mb-2">{t('contact_email_card_title')}</h3>
-              <a href="mailto:office@verkaufsanhaenger-asea.at" className="text-[#77756f] hover:text-[#b08a57] transition-colors break-all">
-                office@verkaufsanhaenger-asea.at
+              <a href="mailto:asea.verwaltung@gmail.com" className="text-[#77756f] hover:text-[#b08a57] transition-colors break-all">
+                asea.verwaltung@gmail.com
               </a>
               <p className="text-[#77756f]/70 text-sm mt-1">{t('contact_hours_response')}</p>
             </div>
@@ -445,7 +440,7 @@ export function ContactPage({ prefillData, onNavigate }: { prefillData?: any; on
                 </a>
               </Button>
               <Button asChild size="lg" className="border-2 border-white text-white hover:bg-white/20 hover:scale-105 transition-all duration-300 font-semibold">
-                <a href="mailto:office@verkaufsanhaenger-asea.at">
+                <a href="mailto:asea.verwaltung@gmail.com">
                   <Mail className="mr-2" size={20} />
                   {t('contact_cta_email')}
                 </a>

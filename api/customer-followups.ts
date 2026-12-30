@@ -244,8 +244,7 @@ function getSiteUrl() {
   const configuredUrl = getEnv('SITE_URL') || getEnv('PUBLIC_SITE_URL');
   if (configuredUrl) return configuredUrl.replace(/\/+$/, '');
 
-  const vercelUrl = getEnv('VERCEL_PROJECT_PRODUCTION_URL') || getEnv('VERCEL_URL');
-  return vercelUrl ? `https://${vercelUrl.replace(/\/+$/, '')}` : '';
+  return '';
 }
 
 function sanitizeErrorCode(error: unknown) {
@@ -377,10 +376,7 @@ export function buildFollowupEmail(
     '',
     ...languageCopy.closing,
     '',
-    'Verkaufsanhänger ASEA',
-    'Lahrndorf 34',
-    '4240 Waldburg',
-    'Österreich',
+    'Alfred Erwin Gaffal | Verkaufsanhänger ASEA\nLahrndorf 34, 4240 Waldburg, Österreich\nasea.verwaltung@gmail.com\nhttps://asea-anhaenger.com/impressum | https://asea-anhaenger.com/datenschutz',
     '',
     languageCopy.footerQuestion,
     languageCopy.unsubscribeCta,
@@ -438,9 +434,11 @@ export function buildFollowupEmail(
               <td bgcolor="#1c1c1a" style="background:#1c1c1a;padding:24px 30px;color:#ffffff;">
                 <p style="margin:0 0 10px;color:#ffffff;font-size:14px;line-height:1.55;font-weight:700;">Verkaufsanhänger ASEA</p>
                 <p style="margin:0 0 18px;color:#d7d5cf;font-size:13px;line-height:1.55;">
-                  Lahrndorf 34<br>
-                  4240 Waldburg<br>
-                  Österreich
+                  Alfred Erwin Gaffal | Verkaufsanhänger ASEA<br>
+                  Lahrndorf 34, 4240 Waldburg, Österreich<br>
+                  <a href="mailto:asea.verwaltung@gmail.com" style="color:inherit">asea.verwaltung@gmail.com</a><br>
+                  <a href="https://asea-anhaenger.com/impressum" style="color:inherit">Impressum</a> |
+                  <a href="https://asea-anhaenger.com/datenschutz" style="color:inherit">Datenschutz</a>
                 </p>
                 <p style="margin:0 0 6px;color:#8a8a82;font-size:12px;line-height:1.55;">${escapeHtml(languageCopy.footerQuestion)}</p>
                 <p style="margin:0;color:#8a8a82;font-size:12px;line-height:1.55;">
@@ -477,7 +475,7 @@ async function sendEmail({
 }) {
   const apiKey = getEnv('RESEND_API_KEY');
   const from = getEnv('FOLLOWUP_FROM_EMAIL');
-  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'office@verkaufsanhaenger-asea.at';
+  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'asea.verwaltung@gmail.com';
 
   if (!apiKey || !from) {
     throw new Error('missing_email_provider_configuration');
@@ -580,7 +578,17 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         });
 
         if (verifyError) throw new Error('verify_failed');
-        if (!stillAllowed) {
+        // Older database functions can still return customers without an explicit opt-in.
+        const { data: proof, error: proofError } = await supabase.from('customers')
+          .select('email,follow_up_permission_status,follow_up_permission_captured_at,follow_up_permission_source,follow_up_permission_text_version')
+          .eq('id', reminder.customer_id)
+          .maybeSingle();
+        if (proofError) throw new Error('verify_failed');
+        if (
+          !stillAllowed || proof?.follow_up_permission_status !== 'consented' ||
+          !proof.follow_up_permission_captured_at || !proof.follow_up_permission_source?.trim() ||
+          !proof.follow_up_permission_text_version?.trim() || proof.email !== reminder.customer_email
+        ) {
           skipped += 1;
           await supabase.rpc('record_customer_reminder_result', {
             p_customer_id: reminder.customer_id,

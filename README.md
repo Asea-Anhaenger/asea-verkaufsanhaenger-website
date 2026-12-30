@@ -1,6 +1,6 @@
 # ASEA Verkaufsanhänger Website
 
-Dieses Projekt ist die React/Vite-Version des Figma-Make-Exports für die ASEA Verkaufsanhänger Website. Die Seiten, Animationen, UI-Komponenten, Admin-Ansichten und Übersetzungen wurden übernommen und für GitHub/Vercel vorbereitet. Unter `/konfigurator` befindet sich die technische und visuelle Grundversion des neuen ASEA-Innenraum-Konfigurators.
+Dieses Projekt ist die React/Vite-Version des Figma-Make-Exports für die ASEA Verkaufsanhänger Website. Die Seiten, Animationen, UI-Komponenten, Admin-Ansichten und Übersetzungen wurden übernommen und für GitHub und Cloudflare Workers vorbereitet. Unter `/konfigurator` befindet sich die technische und visuelle Grundversion des neuen ASEA-Innenraum-Konfigurators.
 
 ## Entwicklung
 
@@ -76,37 +76,13 @@ Danach gilt:
 - Erst freigegebene Referenzen mit Status `approved` und `sichtbar = true` erscheinen öffentlich.
 - Nur User, die in `admin_users` aktiv freigegeben sind, können den Adminbereich nutzen.
 
-## EmailJS Kontaktformular
+## Kontakt und Konfiguration
 
-Das Kontaktformular speichert die Anfrage zuerst in Supabase und sendet danach zwei E-Mails über EmailJS:
-
-- interne Anfrage an ASEA
-- Bestätigung an die Kunden-E-Mail
-
-Benötigte Vite-Variablen:
-
-```env
-VITE_EMAILJS_SERVICE_ID=service_7jstv7i
-VITE_EMAILJS_PUBLIC_KEY=JmLu7aHyctT7FdfSI
-VITE_EMAILJS_INTERNAL_TEMPLATE_ID=template_7awv1vu
-VITE_EMAILJS_CUSTOMER_TEMPLATE_ID=template_komdk1b
-VITE_EMAILJS_INTERNAL_RECIPIENT=hochreither_b1@bbs-rohrbach.at
-```
-
-Die verwendeten EmailJS-Template-Variablen sind:
-
-- `customer_name`
-- `customer_email`
-- `customer_phone`
-- `subject`
-- `message`
-- `submitted_at` für das interne Template
-
-## Resend Konfigurator-PDF
-
-Der Konfigurator sendet das erzeugte PDF über die serverseitige Vercel Function
-`/api/send-configuration` an ASEA und an die angegebene Kundenadresse. Das
-Kontaktformular bleibt davon getrennt und verwendet weiterhin EmailJS.
+Das Kontaktformular speichert die Anfrage in Supabase und ruft anschließend
+`/api/send-contact` auf. Der Konfigurator sendet die Planung als PDF über
+`/api/send-configuration`. Beide Routen laufen im Cloudflare Worker und senden
+über Resend jeweils eine interne Nachricht und eine Bestätigung an die angegebene Adresse.
+Sie lösen keine Bewertungsmails aus. Siehe [Prüfliste](docs/recht-pruefliste.md).
 
 Benötigte serverseitige Variablen:
 
@@ -125,11 +101,6 @@ Lege im Projektordner eine Datei `.env` an:
 ```env
 VITE_SUPABASE_URL=https://dein-projekt.supabase.co
 VITE_SUPABASE_ANON_KEY=dein-anon-public-key
-VITE_EMAILJS_SERVICE_ID=service_7jstv7i
-VITE_EMAILJS_PUBLIC_KEY=JmLu7aHyctT7FdfSI
-VITE_EMAILJS_INTERNAL_TEMPLATE_ID=template_7awv1vu
-VITE_EMAILJS_CUSTOMER_TEMPLATE_ID=template_komdk1b
-VITE_EMAILJS_INTERNAL_RECIPIENT=hochreither_b1@bbs-rohrbach.at
 ```
 
 Dann lokal starten:
@@ -139,54 +110,26 @@ npm install
 npm run dev
 ```
 
-### 5. Vercel Environment Variables
+### 5. Cloudflare Workers
 
-In Vercel unter `Project Settings` > `Environment Variables` dieselben Werte eintragen:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
-- `VITE_EMAILJS_INTERNAL_TEMPLATE_ID`
-- `VITE_EMAILJS_CUSTOMER_TEMPLATE_ID`
-- `VITE_EMAILJS_INTERNAL_RECIPIENT`
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `CRON_SECRET`
-- `SITE_URL`
-- `RESEND_API_KEY`
-- `FOLLOWUP_FROM_EMAIL`
-- `FOLLOWUP_REPLY_TO_EMAIL`
-- `CONFIGURATOR_FROM_EMAIL` (optional)
-- `CONFIGURATOR_INTERNAL_RECIPIENT` (optional)
-
-Danach neu deployen.
-
-Wichtig: `SUPABASE_SERVICE_ROLE_KEY` und `RESEND_API_KEY` niemals als `VITE_...` Variable anlegen. Sie sind nur fuer Vercel Server Functions gedacht.
+Nur `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY` sind öffentliche Build-Variablen.
+Die übrigen Werte aus `.env.example` gehören in die Laufzeitkonfiguration.
+`SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `RESEND_API_KEY` und das Vorschaupasswort
+`PREVIEW_PASSWORD` als Geheimnisse speichern, niemals mit `VITE_` beginnen lassen.
 
 ## Veröffentlichung
 
-Für GitHub und Vercel ist das Projekt vorbereitet:
-
 ```bash
-npm install
-npm run build
+npm ci
 npm test
+npm run build:cloudflare
 ```
 
-In Vercel:
-
-- Framework: `Vite`
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Node.js: Version `20` oder neuer
-
-Die Datei `vercel.json` enthält diese Werte bereits.
-
-### Vercel Analytics
-
-Vercel Web Analytics ist im React-Projekt eingebunden. In Vercel muss Web Analytics für das Projekt aktiviert sein. Dafür ist keine zusätzliche Environment Variable nötig.
+Der Worker baut auf dem Zweig `cloudflare-preview` auf. Cloudflare veröffentlicht
+mit `npx wrangler deploy`. Die Zeitpläne stehen in `wrangler.jsonc`. Der Worker
+liest Pfade, Header und die Zuordnung der Zeitpläne aus `vercel.json`.
+Keinen zweiten Versandzeitplan aktivieren. Vercel Analytics und Speed Insights
+werden nicht geladen. Die Google-Karte erfordert eine eigene Freigabe.
 
 ## Ordnerstruktur
 
@@ -194,11 +137,11 @@ Vercel Web Analytics ist im React-Projekt eingebunden. In Vercel muss Web Analyt
 asea-verkaufsanhaenger-website/
   index.html                Vite/React-Einstieg
   package.json              Abhängigkeiten und Build-Skripte
-  package-lock.json         Exakte npm-Versionen für Vercel
+  package-lock.json         Exakte npm-Versionen
   docs/                     Technische Dokumentation, z. B. Kunden-Follow-up-System
   supabase/                 SQL-Dateien für Datenbank und Policies
-  api/                      Vercel Server Functions und Cron-Endpunkte
-  vercel.json               Vercel-Konfiguration
+  api/                      Serverfunktionen und Cron-Endpunkte
+  vercel.json               Routing, Header und Job-Zuordnung
   src/
     main.tsx                React-Einstieg
     imports/                Lokale Bilder, aktuell das ASEA-Logo

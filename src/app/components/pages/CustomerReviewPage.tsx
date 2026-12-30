@@ -1,3 +1,4 @@
+import { getLocalizedPath } from '../../lib/siteRoutes';
 import { FormEvent, useMemo, useRef, useState } from 'react';
 import { Button } from '../ui/button';
 import { useLanguage } from '../../context/LanguageContext';
@@ -93,7 +94,7 @@ function logReviewSubmitDiagnostic(diagnostic: ReviewSubmitDiagnostic) {
 }
 
 export function CustomerReviewPage({ onNavigate }: CustomerReviewPageProps) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const token = useMemo(getTokenFromUrl, []);
   const submitInFlightRef = useRef(false);
   const [rating, setRating] = useState(0);
@@ -257,7 +258,8 @@ export function CustomerReviewPage({ onNavigate }: CustomerReviewPageProps) {
               {t('customer_review_intro')}
             </p>
             <div className="mt-8 border-t border-white/15 pt-5 text-sm leading-relaxed text-white/68">
-              {t('customer_review_privacy_hint')}
+              {t('customer_review_privacy_hint')}{' '}
+              <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{t('footer_privacy')}</a>
             </div>
           </div>
 

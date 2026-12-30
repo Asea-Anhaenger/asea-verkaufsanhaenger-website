@@ -54,6 +54,7 @@ export function ReferenceSubmitPanel({
   const [companyWebsite, setCompanyWebsite] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [photoConsent, setPhotoConsent] = useState(false);
   const [imageUploading, setImageUploading] = useState(false);
 
   const panelTitle = title ?? t(titleKey);
@@ -79,6 +80,7 @@ export function ReferenceSubmitPanel({
     setMessage('');
 
     if (companyWebsite.trim()) {
+      setPhotoConsent(false);
       setForm({ ...INITIAL_FORM, jahr: new Date().getFullYear() });
       setState('success');
       setMessage(t('reference_submit_success'));
@@ -104,7 +106,8 @@ export function ReferenceSubmitPanel({
     }
 
     try {
-      await submitReference(form);
+      await submitReference({ ...form, bildUrl: photoConsent && form.publicConsent ? form.bildUrl : '' });
+      setPhotoConsent(false);
       setForm({ ...INITIAL_FORM, jahr: new Date().getFullYear() });
       setState('success');
       setMessage(t('reference_submit_success'));
@@ -145,7 +148,13 @@ export function ReferenceSubmitPanel({
             location={form.ort}
             onLocationChange={(value) => handleFieldChange('ort', value)}
             publicConsent={form.publicConsent}
-            onPublicConsentChange={(value) => handleFieldChange('publicConsent', value)}
+            onPublicConsentChange={(value) => {
+              if (!value) {
+                setPhotoConsent(false);
+                handleFieldChange('bildUrl', '');
+              }
+              handleFieldChange('publicConsent', value);
+            }}
             submitLabel={t('reference_submit_button')}
             sendingLabel={imageUploading ? t('image_upload_uploading') : t('reference_submit_sending')}
             isSending={state === 'sending' || imageUploading}
@@ -211,29 +220,39 @@ export function ReferenceSubmitPanel({
                     placeholder="+43 ..."
                   />
                 </div>
-                <div className="md:col-span-2">
-                  <div className="grid gap-4 md:grid-cols-3">
-                    {Array.from({ length: getMaxReferenceImages() }).map((_, index) => {
-                      const imageUrls = getReferenceImageUrls(form.bildUrl);
-
-                      return (
-                        <ImageUploadField
-                          key={index}
-                          label={`${t('reference_submit_image')} ${index + 1}`}
-                          value={imageUrls[index] ?? ''}
-                          onChange={(url) => handleImageChange(index, url)}
-                          folder="references"
-                          previewAlt={form.kundenname}
-                          onUploadStateChange={setImageUploading}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
               </div>
             )}
             childrenAfter={(
               <>
+                {form.publicConsent && (
+                  <div className="mt-4">
+                    <label className="flex items-start gap-3 text-sm text-[#55524c]">
+                      <input type="checkbox" className="mt-1 shrink-0" checked={photoConsent}
+                        disabled={imageUploading || state === 'sending'}
+                        onChange={(event) => {
+                          setPhotoConsent(event.target.checked);
+                          handleFieldChange('bildUrl', '');
+                        }} />
+                      <span>{t('reference_submit_image')}: {t('reference_photo_consent')}</span>
+                    </label>
+                    {photoConsent && (
+                      <div className="mt-3 grid gap-4 md:grid-cols-3">
+                        {Array.from({ length: getMaxReferenceImages() }).map((_, index) => (
+                          <ImageUploadField
+                            key={index}
+                            label={`${t('reference_submit_image')} ${index + 1}`}
+                            value={getReferenceImageUrls(form.bildUrl)[index] ?? ''}
+                            onChange={(url) => handleImageChange(index, url)}
+                            folder="references"
+                            previewAlt={form.kundenname}
+                            disabled={imageUploading || state === 'sending'}
+                            onUploadStateChange={setImageUploading}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="reference-company-website">Website</label>
                   <input
@@ -249,9 +268,7 @@ export function ReferenceSubmitPanel({
 
                 <p className="mt-4 text-sm text-[#77756f]">
                   {t('reference_privacy_notice')}{' '}
-                  <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} className="font-medium text-[#9a7445] underline underline-offset-4">
-                    {t('footer_privacy')}
-                  </a>
+                  <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{t('footer_privacy')}</a>
                 </p>
 
                 {state === 'success' && message && (

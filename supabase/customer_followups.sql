@@ -252,7 +252,8 @@ alter table public.customer_references
   add column if not exists rating integer;
 
 alter table public.customer_references
-  add column if not exists public_consent boolean not null default true;
+  add column if not exists public_consent boolean not null default false;
+alter table public.customer_references alter column public_consent set default false;
 
 do $$
 begin
@@ -1033,7 +1034,10 @@ as $$
       and c.deleted_at is null
       and coalesce(c.follow_up_enabled, true) = true
       and coalesce(c.follow_up_opt_out, false) = false
-      and coalesce(c.follow_up_permission_status, 'unknown') in ('consented', 'existing_customer_permitted')
+      and c.follow_up_permission_status = 'consented'
+      and c.follow_up_permission_captured_at is not null
+      and nullif(btrim(c.follow_up_permission_source), '') is not null
+      and nullif(btrim(c.follow_up_permission_text_version), '') is not null
       and coalesce(c.review_status, 'none') = 'none'
       and c.review_found_at is null
       and c.manual_review_confirmed_at is null
@@ -1091,7 +1095,10 @@ begin
     where c.deleted_at is null
       and coalesce(c.follow_up_enabled, true) = true
       and coalesce(c.follow_up_opt_out, false) = false
-      and coalesce(c.follow_up_permission_status, 'unknown') in ('consented', 'existing_customer_permitted')
+      and c.follow_up_permission_status = 'consented'
+      and c.follow_up_permission_captured_at is not null
+      and nullif(btrim(c.follow_up_permission_source), '') is not null
+      and nullif(btrim(c.follow_up_permission_text_version), '') is not null
       and coalesce(c.review_status, 'none') = 'none'
       and c.review_found_at is null
       and c.manual_review_confirmed_at is null

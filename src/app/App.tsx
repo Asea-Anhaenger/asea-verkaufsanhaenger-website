@@ -1,6 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { Analytics as VercelAnalytics, type BeforeSendEvent } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AdminDataProvider, useAdminData } from './context/AdminDataContext';
 import { LanguageProvider, useLanguage, type Lang } from './context/LanguageContext';
 import { Header } from './components/Header';
@@ -23,7 +21,6 @@ import { AdminLogin } from './components/AdminLogin';
 import { NotFoundPage } from './components/pages/NotFoundPage';
 import { PrivacyConsentBanner } from './components/PrivacyConsentBanner';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
-import { hasStatisticsConsent } from './lib/privacyConsent';
 import { getAdminAccess, type AdminAccessStatus } from './lib/adminAuth';
 import { getLanguageFromPath, getLocalizedPath, getModelCategoryFromPath, getModelSlugFromPath, stripLanguagePrefix } from './lib/siteRoutes';
 import { buildPublicModels, getModelCategoryInfo, getModelCategoryPath, getModelPath } from './data/modelCatalog';
@@ -262,29 +259,6 @@ function canUseCleanBrowserUrls() {
   return typeof window !== 'undefined' && window.location.protocol !== 'file:';
 }
 
-function filterPublicVercelEvent<T extends { url: string }>(event: T): T | null {
-  try {
-    const url = new URL(event.url, window.location.origin);
-
-    if (url.pathname.startsWith('/admin')) {
-      return null;
-    }
-
-    if (url.pathname === '/bewertung' || url.pathname === '/review' || url.pathname === '/bewertung-abmelden') {
-      url.search = '';
-      return { ...event, url: url.toString() };
-    }
-
-    return event;
-  } catch {
-    return event;
-  }
-}
-
-function filterPublicVercelAnalyticsEvent(event: BeforeSendEvent) {
-  return filterPublicVercelEvent(event);
-}
-
 function upsertMetaByName(name: string, content: string) {
   let meta = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
 
@@ -446,7 +420,7 @@ function buildStructuredData(page: string, seo: SeoConfig, canonicalUrl: string,
       logo: `${SITE_ORIGIN}/android-chrome-512x512.png`,
       image: DEFAULT_OG_IMAGE,
       telephone: '+43 664 410 5 007',
-      email: 'office@verkaufsanhaenger-asea.at',
+      email: 'asea.verwaltung@gmail.com',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Lahrndorf 34',
@@ -641,7 +615,6 @@ function AppInner() {
   const [adminActiveTab, setAdminActiveTab] = useState<string>('eingaenge');
   const [navigationTick, setNavigationTick] = useState(0);
   const [privacySettingsOpen, setPrivacySettingsOpen] = useState(false);
-  const [statisticsAllowed, setStatisticsAllowed] = useState(hasStatisticsConsent);
   const publicModels = buildPublicModels(adminModels, lang, t);
   const activeModelSlug = currentPage === 'model-detail'
     ? navData?.model?.slug ?? getModelSlugFromPath(window.location.pathname)
@@ -870,20 +843,19 @@ function AppInner() {
       <main className={isConfiguratorMode ? 'min-h-0 flex-1 overflow-hidden' : 'flex-1'}>
         {renderPage()}
       </main>
+      {!showFooter && (
+        <footer className="flex shrink-0 justify-center gap-5 bg-white px-2 py-1 text-xs text-[#45433e] underline">
+          <a href={getLocalizedPath('imprint', lang) ?? '/impressum'} target="_blank" rel="noopener noreferrer">{t('footer_imprint')}</a>
+          <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{t('footer_privacy')}</a>
+        </footer>
+      )}
       {showFooter && <Footer onNavigate={handleNavigate} onOpenPrivacySettings={() => setPrivacySettingsOpen(true)} />}
       {showNormalHeader && (
         <PrivacyConsentBanner
           forceOpen={privacySettingsOpen}
           onClose={() => setPrivacySettingsOpen(false)}
-          onConsentChange={() => setStatisticsAllowed(hasStatisticsConsent())}
           onNavigate={handleNavigate}
         />
-      )}
-      {statisticsAllowed && import.meta.env.MODE !== 'cloudflare' && (
-        <>
-          <VercelAnalytics beforeSend={filterPublicVercelAnalyticsEvent} />
-          <SpeedInsights beforeSend={filterPublicVercelEvent} />
-        </>
       )}
     </div>
   );

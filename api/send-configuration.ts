@@ -118,6 +118,13 @@ function emailShell(title: string, body: string) {
             <h1 style="margin:0 0 18px;font-size:21px">${title}</h1>
             ${body}
           </td></tr>
+          <tr><td style="padding:0 32px 28px;color:#565650;font-size:13px;line-height:1.55">
+            Alfred Erwin Gaffal | Verkaufsanhänger ASEA<br>
+            Lahrndorf 34, 4240 Waldburg, Österreich<br>
+            <a href="mailto:asea.verwaltung@gmail.com" style="color:inherit">asea.verwaltung@gmail.com</a><br>
+            <a href="https://asea-anhaenger.com/impressum" style="color:inherit">Impressum</a> |
+            <a href="https://asea-anhaenger.com/datenschutz" style="color:inherit">Datenschutz</a>
+          </td></tr>
         </table>
       </td></tr>
     </table>
@@ -156,7 +163,7 @@ export function buildConfigurationEmails(configuration: ValidatedConfiguration, 
         <p style="line-height:1.6">vielen Dank für Ihre Konfiguration. Ihre Anfrage wurde erfolgreich an ASEA übermittelt.</p>
         <p style="line-height:1.6">Das vollständige Konfigurationsblatt finden Sie im PDF-Anhang dieser E-Mail.</p>
         <p style="line-height:1.6;margin-bottom:0">Freundliche Grüße<br><strong>Ihr ASEA-Team</strong></p>`),
-      text: `Guten Tag ${fullName},\n\nvielen Dank für Ihre Konfiguration. Ihre Anfrage wurde erfolgreich an ASEA übermittelt. Das Konfigurationsblatt finden Sie im PDF-Anhang.\n\nFreundliche Grüße\nIhr ASEA-Team`,
+      text: `Guten Tag ${fullName},\n\nvielen Dank für Ihre Konfiguration. Ihre Anfrage wurde erfolgreich an ASEA übermittelt. Das Konfigurationsblatt finden Sie im PDF-Anhang.\n\nFreundliche Grüße\nIhr ASEA-Team\n\nAlfred Erwin Gaffal | Verkaufsanhänger ASEA\nLahrndorf 34, 4240 Waldburg, Österreich\nasea.verwaltung@gmail.com\nhttps://asea-anhaenger.com/impressum | https://asea-anhaenger.com/datenschutz`,
       attachments: [attachment],
     },
   };
@@ -222,7 +229,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const apiKey = getEnv('RESEND_API_KEY');
   const from = getEnv('CONFIGURATOR_FROM_EMAIL') || getEnv('FOLLOWUP_FROM_EMAIL');
-  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'office@verkaufsanhaenger-asea.at';
+  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'asea.verwaltung@gmail.com';
   const internalRecipient = getEnv('CONFIGURATOR_INTERNAL_RECIPIENT') || replyTo;
 
   if (!apiKey || !from || !internalRecipient) {

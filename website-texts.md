@@ -1,6 +1,6 @@
 # ASEA Website – Textsammlung
 
-Stand: 17. September 2026. Deutsche Hauptfassung des bestehenden Projekts. Die Website-Texte sind unverändert übernommen; Überschriften und redaktionelle Hinweise in dieser Sammlung dienen nur der Orientierung.
+Archiv vom 17. September 2026. Rechtstexte, Kontaktadresse und Einwilligungshinweise aktualisiert am 30. Dezember 2026. Für die laufende Website gelten die verlinkten Sprachfassungen.
 
 Geprüft wurden 15 öffentliche Seiten beziehungsweise Ansichten: Startseite, Modellübersicht, drei Modelldetails, Ausstattung, Über uns, Kontakt, alle Bewertungen, die Konfigurator-Statusseite, persönliche Bewertungsseite, Abmeldeseite, Impressum, Datenschutz und 404. Zusätzlich geprüft: Header, mobile Navigation, Footer, Datenschutzbanner, Kartenfreigabe, gemeinsame Bewertungsformulare, Bild-Upload und Formularmeldungen.
 
@@ -45,7 +45,7 @@ Kontakt
 - Lahrndorf 34
 - A-4240 Waldburg
 - +43 664 410 5 007
-- office@verkaufsanhaenger-asea.at
+- asea.verwaltung@gmail.com
 
 **Öffnungszeiten:**
 Öffnungszeiten
@@ -64,62 +64,13 @@ Kontakt
 **Zugängliche Beschriftungen der Social-Media-Links:**
 Facebook / Instagram / LinkedIn
 
-### Datenschutzbanner und Einstellungen
+### Datenschutzeinstellungen und Google Maps
 
-**Überschrift:**
-Datenschutzeinstellungen
+Ich möchte die Standortkarte laden. Google Ireland erhält dabei IP-Adresse und Browserdaten, kann Cookies setzen und Daten in den USA verarbeiten. Freiwillig, jederzeit im Seitenfuß widerrufbar.
 
-**Erklärung:**
-Wir verwenden notwendige lokale Einstellungen für Sprache und Datenschutz. Optionale Einwilligungen steuern Vercel Analytics, Speed Insights und Google Maps.
-
-**Einstellungsbutton:**
-Einstellungen
-
-**Zustimmung:**
-Alle akzeptieren
-
-**Nur notwendige Einstellungen:**
-Nur notwendige
-
-**Statistik-Auswahl:**
-Statistik
-
-**Statistik-Erklärung:**
-Vercel Web Analytics und Speed Insights für Seitenaufrufe und technische Performance-Messwerte.
-
-**Kartenauswahl:**
-Google Maps
-
-**Karten-Erklärung:**
-Lädt die eingebettete Standortkarte von Google erst nach Ihrer Einwilligung.
-
-**Speichern:**
-Auswahl speichern
-
-**Zurück:**
-Zurück
-
-**Datenschutz-Link:**
-Datenschutzerklärung
-
-**Bestätigung:**
-Einstellung gespeichert.
-
-### Google-Maps-Freigabe
-
-Gemeinsam verwendet bei Über uns und Kontakt.
-
-**Überschrift:**
-Google Maps ist deaktiviert.
-
-**Hinweis:**
-Beim Laden der Karte können Daten, insbesondere Ihre IP-Adresse, an Google übertragen werden.
-
-**Button:**
-Google Maps laden
-
-**Datenschutzhinweis:**
-Weitere Informationen in der Datenschutzerklärung.
+- Google Maps erlauben
+- Google Maps sperren
+- Schließen
 
 ### Bildersatz und zugängliche Bildtexte
 
@@ -849,7 +800,7 @@ A-4240 Waldburg, Österreich
 +43 664 410 5 007
 
 **E-Mail:**
-office@verkaufsanhaenger-asea.at
+asea.verwaltung@gmail.com
 
 **Öffnungszeiten-Beschriftung:**
 Öffnungszeiten:
@@ -906,7 +857,7 @@ Nachricht *
 Beschreiben Sie Ihr Anliegen oder Ihr Projekt...
 
 **Datenschutzhinweis:**
-Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verarbeitet. Weitere Informationen finden Sie in der
+Wir speichern Ihre Anfrage in Supabase und versenden sie sowie Ihre Bestätigung über Resend. Mehr dazu:
 
 **Direkt anschließender Link:**
 Datenschutz
@@ -987,7 +938,7 @@ Mo-Fr: 08:00 - 17:00
 E-Mail
 
 **Adresse:**
-office@verkaufsanhaenger-asea.at
+asea.verwaltung@gmail.com
 
 **Antwortzeit:**
 Antwort innerhalb 24h
@@ -1061,7 +1012,7 @@ ASEA
 Kundenbewertungen
 
 **Einleitung:**
-Echte Rückmeldungen von ASEA Kunden. Öffentlich angezeigt werden nur geprüfte und freigegebene Bewertungen mit Zustimmung zur Veröffentlichung.
+Wir prüfen Beiträge vor der Veröffentlichung. Persönliche Einladungslinks sind einem Kauf zugeordnet. Das offene Formular erfordert keinen Kaufnachweis. Ein Abgleich der E-Mail-Adresse ist möglich, belegt aber nicht die tatsächliche Nutzung.
 
 ### Filter
 
@@ -1327,7 +1278,9 @@ Ort optional
 z.B. Linz
 
 **Einwilligung:**
-Ich stimme zu, dass Name, Ort und Text nach Prüfung öffentlich als Bewertung auf der ASEA-Website angezeigt werden dürfen.
+Ich willige ein, dass ASEA nach Prüfung meinen Namen bzw. Firmennamen, Ort, Modell, Jahr, Sterne, Text und ggf. Fotos im Internet veröffentlicht. Freiwillig und jederzeit per E-Mail widerrufbar.
+
+Ich erlaube den sofortigen Upload in den öffentlichen Supabase-Speicher. Wer den Bildlink kennt, kann das Foto schon vor Freigabe und auch ohne Absenden sehen. Nur eigene Produktbilder ohne Personen, Kennzeichen oder Standortdaten. Widerruf und Löschung per E-Mail.
 
 **Bildfeld:**
 Bild hochladen optional
@@ -1466,167 +1419,11 @@ Weitere Auswahltexte innerhalb der geschützten 3D-Oberfläche sind gemäß Auft
 
 ## Impressum
 
-**Überschrift:**
-Impressum
-
-**Untertitel:**
-Informationen nach den geltenden österreichischen Informationspflichten.
-
-### Medieninhaber und Diensteanbieter
-
-- Verkaufsanhänger ASEA
-- Inhaber: Mst. Alfred Gaffal / Alfred Erwin Gaffal
-- Lahrndorf 34
-- 4240 Waldburg
-- Österreich
-
-### Kontakt
-
-**Telefon:**
-+43 664 410 5 007
-
-**E-Mail:**
-office@verkaufsanhaenger-asea.at
-
-**Website:**
-www.verkaufsanhaenger-asea.at
-
-### Unternehmensinformationen
-
-**GLN der öffentlichen Verwaltung:**
-9110004831331
-
-**Mitgliedschaft:**
-Wirtschaftskammer Oberösterreich
-
-**Zuständige Behörde:**
-Bezirkshauptmannschaft Freistadt
-
-**Tätigkeitsbeschreibung:**
-Handel mit Automobilen, Motorrädern inkl. Bereifung, Zubehör
-
-**Berufsrechtliche Vorschriften:**
-Gewerbeordnung 1994
-
-### Offenlegung nach Mediengesetz
-
-Grundlegende Richtung der Website: Information über das Unternehmen Verkaufsanhänger ASEA sowie dessen Produkte, Leistungen und Kontaktmöglichkeiten.
-
-### Urheberrecht und Bildnachweise
-
-Die auf dieser Website erstellten Inhalte und Werke unterliegen dem österreichischen Urheberrecht. Eine Nutzung außerhalb der gesetzlichen Grenzen bedarf der vorherigen Zustimmung des jeweiligen Rechteinhabers.
-
-Die verwendeten Produkt- und Unternehmensbilder stammen nach Projektstand überwiegend aus ASEA-Unterlagen bzw. dem bisherigen ASEA-Webauftritt. Rechte an Kundenfotos und Referenzbildern sind vor Veröffentlichung organisatorisch zu prüfen.
-
-### Haftung und externe Links
-
-Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für Vollständigkeit, Aktualität und Richtigkeit kann dennoch keine Gewähr übernommen werden, soweit gesetzlich zulässig. Gesetzlich zwingende Haftung bleibt unberührt.
-
-Die frühere EU-Plattform zur Online-Streitbeilegung wurde eingestellt. Eine freiwillige Teilnahme an alternativen Streitbeilegungsverfahren wird auf dieser Website nicht zugesagt; eine allfällige Teilnahmebereitschaft ist vom Betreiber gesondert zu bestätigen.
-
-**Stand:**
-Stand: August 2026
+[Impressum](https://asea-anhaenger.com/impressum) · [Sprachfassungen](src/app/components/pages/ImprintPage.tsx)
 
 ## Datenschutz
 
-**Überschrift:**
-Datenschutzerklärung
-
-**Untertitel:**
-Konkrete Informationen zur Datenverarbeitung auf dieser ASEA-Website.
-
-### Verantwortlicher
-
-Verantwortlich für die Datenverarbeitung auf dieser Website ist:
-
-- Verkaufsanhänger ASEA
-- Inhaber: Mst. Alfred Gaffal / Alfred Erwin Gaffal
-- Lahrndorf 34
-- 4240 Waldburg, Österreich
-- Telefon: +43 664 410 5 007
-- E-Mail: office@verkaufsanhaenger-asea.at
-
-### Überblick
-
-Diese Erklärung beschreibt nur die Datenverarbeitungen, die nach dem aktuellen technischen Stand dieser Website tatsächlich vorgesehen sind.
-
-Es werden keine Google-Analytics-, Meta-Pixel-, Google-Ads-, Newsletter-, Zahlungs- oder externen KI-Dienste eingebunden.
-
-### Hosting über Vercel
-
-Die Website wird über Vercel bereitgestellt. Beim Aufruf der Website verarbeitet Vercel technisch notwendige Zugriffsdaten wie IP-Adresse, angeforderte Adresse, Zeitpunkt, Statuscode und technische Request-Metadaten, damit die Website sicher und stabil ausgeliefert werden kann.
-
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: unser berechtigtes Interesse an einer sicheren, schnellen und zuverlässigen Bereitstellung der Website. Eine Verarbeitung außerhalb der EU/des EWR kann je nach Vercel-Infrastruktur nicht ausgeschlossen werden. Der Betreiber muss sicherstellen, dass ein passender Auftragsverarbeitungsvertrag und geeignete Transfermechanismen bestehen.
-
-### Supabase
-
-Diese Website nutzt Supabase für freigegebene Kundenbewertungen, neu eingereichte Bewertungen, Kontaktanfragen und den geschützten Admin-Login.
-
-Bewertungseinreichungen können Name/Firma, Ort, Anhängermodell, Jahr, Beschreibung, Sternebewertung, E-Mail, Telefonnummer und optional ein hochgeladenes Bild enthalten. Neue Bewertungen werden zunächst nicht öffentlich angezeigt und erst nach Prüfung im Adminbereich freigegeben.
-
-Rechtsgrundlagen sind je nach Verarbeitung Art. 6 Abs. 1 lit. b DSGVO für angefragte Leistungen, Art. 6 Abs. 1 lit. f DSGVO für Betrieb, Sicherheit und Adminverwaltung sowie Art. 6 Abs. 1 lit. a DSGVO für optionale Statistik. Der Betreiber muss die Supabase-Region, Auftragsverarbeitung, Unterauftragsverarbeiter und Löschfristen organisatorisch bestätigen.
-
-### Kontaktformular, E-Mail und Telefon
-
-Wenn Sie ASEA per Formular, E-Mail oder Telefon kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage und für mögliche Anschlussfragen verarbeitet. Name, E-Mail und Nachricht sind für eine Formularanfrage erforderlich; die Telefonnummer ist optional.
-
-Das Kontaktformular speichert die Anfrage in Supabase, damit sie im geschützten Adminbereich bearbeitet und dokumentiert werden kann. Zusätzlich werden über EmailJS eine interne Benachrichtigung und eine Bestätigung an die angegebene Kunden-E-Mail ausgelöst.
-
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche oder vertragliche Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO für die sachliche Bearbeitung eingehender Kommunikation. Die Daten werden nur so lange aufbewahrt, wie es für die Bearbeitung, Nachweise oder gesetzliche Pflichten erforderlich ist.
-
-### Kundenreferenzen
-
-Über das Bewertungsformular können Kundenerfahrungen eingereicht werden. Diese Daten werden bei Supabase gespeichert und im Adminbereich geprüft.
-
-Öffentlich angezeigt werden nur Bewertungen, die im Adminbereich freigegeben, sichtbar geschaltet und mit öffentlicher Zustimmung versehen wurden. Vor der Veröffentlichung von personenbezogenen Angaben, Bildern, Kennzeichen oder erkennbaren Personen muss der Betreiber die erforderlichen Rechte und Einwilligungen organisatorisch sicherstellen.
-
-### Kundenverwaltung und Bewertungs-Follow-up
-
-Nach einem tatsächlichen Verkauf kann ASEA Kundendaten wie Name, E-Mail-Adresse, Kaufdatum, gekauftes Produkt und interne Notizen im geschützten Adminbereich verwalten. Normale Kontaktformular-Absender werden dadurch nicht automatisch zu Kunden.
-
-Wenn eine zulässige Versandberechtigung dokumentiert ist, kann das System zeitlich gestaffelte Zufriedenheits- und Bewertungsanfragen vorbereiten. Ohne dokumentierte Berechtigung, nach Widerspruch, nach vorhandener Bewertung oder nach manueller Deaktivierung werden keine automatischen Bewertungsmails versendet.
-
-Zur internen Zuordnung kann die E-Mail-Adresse aus einer eingereichten Bewertung mit Kundendaten verglichen werden. Diese E-Mail-Adresse wird nicht öffentlich angezeigt und nicht in öffentlichen Ausgaben oder URLs verwendet.
-
-Jede automatische Bewertungsanfrage enthält einen Abmeldelink mit zufälligem Token. In der Datenbank wird nur der Hash dieses Tokens gespeichert. Der Betreiber muss Rechtsgrundlage, Einwilligungstexte, Speicherdauer und eingesetzten E-Mail-Dienstleister organisatorisch prüfen und dokumentieren.
-
-### Statistik und lokaler Speicher
-
-Die Statistik ist optional. Sie startet erst, wenn Sie Statistik in den Datenschutzeinstellungen erlauben. Aktuell werden dafür Vercel Web Analytics für die allgemeine Auswertung von Seitenaufrufen und Vercel Speed Insights für technische Performance-Messwerte eingebunden.
-
-- asea-lang: lokale Spracheinstellung im localStorage, technisch zweckmäßig, bis zur Änderung oder Löschung im Browser
-- asea-privacy-consent: gewählte Datenschutzeinstellung im localStorage, technisch erforderlich zur Speicherung Ihrer Entscheidung
-
-### Google Maps
-
-Google Maps wird auf dieser Website erst nach Ihrer Einwilligung geladen. Diese Einwilligung kann über „Alle akzeptieren" im Datenschutzbanner oder über den Button direkt im Kartenbereich erfolgen.
-
-Beim Laden der Karte kann Google Ireland Limited personenbezogene Daten wie Ihre IP-Adresse und technische Zugriffsdaten verarbeiten; eine Übermittlung in die USA kann nicht ausgeschlossen werden. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO sowie § 165 TKG 2021.
-
-### Sicherheit und Verschlüsselung
-
-Die Website wird über HTTPS ausgeliefert. Zusätzlich werden Eingaben im Frontend begrenzt und Formulare mit einem einfachen Honeypot-Feld gegen automatisierten Missbrauch geschützt, ohne zusätzliche Tracking-Dienste einzubinden.
-
-Technische und organisatorische Maßnahmen werden laufend an den tatsächlichen Betrieb angepasst. Bestehende gesetzliche Dokumentations-, Lösch- und Nachweispflichten bleiben zu beachten.
-
-### Ihre Rechte
-
-Sie haben nach Maßgabe der DSGVO insbesondere folgende Rechte:
-
-- Auskunft über die verarbeiteten personenbezogenen Daten
-- Berichtigung unrichtiger oder unvollständiger Daten
-- Löschung, soweit keine gesetzlichen Aufbewahrungs- oder Nachweispflichten entgegenstehen
-- Einschränkung der Verarbeitung
-- Datenübertragbarkeit, soweit anwendbar
-- Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen
-- Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft
-
-Sie können sich außerdem bei der Österreichischen Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, dsb@dsb.gv.at, beschweren.
-
-**Stand:**
-Stand: August 2026
-
-Die Speicherbezeichnungen in diesem Abschnitt sind bewusst mitübernommen, weil sie bereits als sichtbarer Teil der Datenschutzerklärung ausgegeben werden.
+[Datenschutzerklärung](https://asea-anhaenger.com/datenschutz) · [Sprachfassungen](src/app/components/pages/PrivacyPage.tsx)
 
 ## 404-Seite
 
@@ -1765,12 +1562,9 @@ Die folgenden Punkte sind ausschließlich Beobachtungen für die spätere Textü
 - Formularbeispiele wie „z.B. Ihr Firmenname“, „name@example.com“ und „+43 ...“ sind beabsichtigte Eingabehilfen, keine echten Kontaktdaten.
 - Kein Lorem Ipsum in den hier erfassten öffentlichen Texten gefunden.
 - Die alten Abschnitte „Unsere Werte“, „Über ASEA Verkaufsanhänger“ und „Kontaktieren Sie uns“ liegen noch in den Übersetzungen, werden von den entsprechenden aktuellen Seiten aber nicht ausgegeben.
-- Alte Rechtstexte liegen zusätzlich noch in den zentralen Übersetzungen; die aktuellen Impressums- und Datenschutzseiten verwenden eigene, abweichende Sprachfassungen. Die Sammlung enthält die tatsächlich gerenderten Fassungen.
 - Die Chronik mit Gründung, Expansion, Modernisierung, Marktführer und Heute ist als Datenreihe vorhanden, wird auf Über uns aber nicht angezeigt.
 - Zusätzliche Modellmerkmale werden für die drei Modelle vorbereitet, aber aktuell weder auf den Modellkarten noch auf der Detailseite ausgegeben. Sie wurden nicht als sichtbare Texte aufgenommen.
 - Ein älterer Bewertungs-Slider ist noch vorhanden, wird in den aktuellen öffentlichen Seiten aber nicht eingebunden.
-- Im Impressum wird als sichtbare Website-Adresse weiterhin „www.verkaufsanhaenger-asea.at“ genannt, während die neue Website unter der neuen Domain betrieben wird. Prüfen, ob die alte Adresse bewusst bleiben soll.
-- Impressum und Datenschutzerklärung tragen noch „Stand: August 2026“.
 
 ## Sprache, Schreibweisen und Lesbarkeit
 

@@ -54,7 +54,7 @@ export function AboutPage() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-2xl md:text-3xl lg:text-4xl text-[#2f2f2d] mb-4 md:mb-6">{t('about_story_title')}</h1>
-              <div className="space-y-4 text-[#77756f] leading-relaxed">
+              <div className="space-y-4 text-[#55524c] leading-relaxed">
                 <p>{t('about_story_p1')}</p>
                 <p>{t('about_story_p2')}</p>
                 <p>{t('about_story_p3')}</p>
@@ -164,7 +164,7 @@ export function AboutPage() {
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl text-[#2f2f2d] mb-6">{t('about_location_title')}</h2>
 
-              <div className="space-y-4 text-[#77756f] leading-relaxed mb-8">
+              <div className="space-y-4 text-[#55524c] leading-relaxed mb-8">
                 <p>{t('about_location_p1')}</p>
                 <p>{t('about_location_p2')}</p>
               </div>
@@ -174,7 +174,7 @@ export function AboutPage() {
                 <div className="space-y-3 text-[#77756f]">
                   <p><strong>{t('about_address_label')}</strong><br />Lahrndorf 34<br />A-4240 Waldburg, {t('contact_country')}</p>
                   <p><strong>{t('about_phone_label')}</strong> +43 664 410 5 007</p>
-                  <p><strong>{t('about_email_label')}</strong> office@verkaufsanhaenger-asea.at</p>
+                  <p><strong>{t('about_email_label')}</strong> asea.verwaltung@gmail.com</p>
                   <p><strong>{t('about_hours_label')}</strong><br />{t('about_hours_weekday')}<br />{t('about_hours_saturday')}</p>
                 </div>
               </div>

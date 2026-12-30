@@ -15,31 +15,28 @@ const MAP_URL = 'https://maps.google.com/maps?q=Lahrndorf+34,+A-4240+Waldburg,+%
 const TEXT = {
   de: {
     title: 'Google Maps ist deaktiviert.',
-    text: 'Beim Laden der Karte können Daten, insbesondere Ihre IP-Adresse, an Google übertragen werden.',
-    button: 'Google Maps laden',
     privacy: 'Weitere Informationen in der Datenschutzerklärung.',
   },
   en: {
     title: 'Google Maps is disabled.',
-    text: 'Loading the map may transfer data, especially your IP address, to Google.',
-    button: 'Load Google Maps',
     privacy: 'More information is available in the privacy policy.',
   },
   sk: {
     title: 'Google Maps je deaktivované.',
-    text: 'Pri načítaní mapy sa môžu preniesť údaje, najmä vaša IP adresa, spoločnosti Google.',
-    button: 'Načítať Google Maps',
     privacy: 'Viac informácií nájdete v zásadách ochrany údajov.',
   },
 };
 
 export function GoogleMapsEmbed({ className = '', title }: GoogleMapsEmbedProps) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
+  const [failed, setFailed] = useState(false);
   const [enabled, setEnabled] = useState(hasGoogleServicesConsent);
   const copy = TEXT[lang] ?? TEXT.de;
 
   useEffect(() => {
-    const syncConsent = () => setEnabled(hasGoogleServicesConsent());
+    const syncConsent = (event: Event) => setEnabled(
+      event instanceof CustomEvent && event.detail === false ? false : hasGoogleServicesConsent()
+    );
 
     window.addEventListener('asea-privacy-consent-change', syncConsent);
     window.addEventListener('storage', syncConsent);
@@ -59,7 +56,7 @@ export function GoogleMapsEmbed({ className = '', title }: GoogleMapsEmbedProps)
         style={{ border: 0 }}
         allowFullScreen
         loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
+        referrerPolicy="no-referrer"
         title={title}
         className={className}
       />
@@ -73,17 +70,17 @@ export function GoogleMapsEmbed({ className = '', title }: GoogleMapsEmbedProps)
           <MapPin size={24} />
         </div>
         <h3 className="text-lg font-semibold text-[#2f2f2d]">{copy.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#77756f]">{copy.text}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#77756f]">{t('maps_notice')}</p>
         <Button
           type="button"
           onClick={() => {
-            saveGoogleServicesConsent();
-            setEnabled(true);
+            setFailed(!saveGoogleServicesConsent(true));
           }}
           className="mt-5 bg-[#2f2f2d] text-white hover:bg-[#1c1c1a]"
         >
-          {copy.button}
+          {t('maps_enable')}
         </Button>
+        {failed && <p role="alert">{t('maps_failed')}</p>}
         <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} className="mt-3 block text-xs text-[#9a7445] underline underline-offset-4">
           {copy.privacy}
         </a>

@@ -88,8 +88,8 @@ export function Footer({ onNavigate, onOpenPrivacySettings }: FooterProps) {
               </li>
               <li className="flex items-center gap-2 group">
                 <Mail size={16} className="flex-shrink-0 text-[#c8a96e] transition-transform duration-300 group-hover:scale-110" />
-                <a href="mailto:office@verkaufsanhaenger-asea.at" className="text-[#77756f] hover:text-[#b08a57] transition-colors break-all">
-                  office@verkaufsanhaenger-asea.at
+                <a href="mailto:asea.verwaltung@gmail.com" className="text-[#77756f] hover:text-[#b08a57] transition-colors break-all">
+                  asea.verwaltung@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2">

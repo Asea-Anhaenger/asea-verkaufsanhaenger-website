@@ -103,6 +103,7 @@ export default {
       }
     }
     if (preview || /^\/(?:api|admin|bewertung|bewertung-abmelden|review|review-unsubscribe|seo)(?:\/|$)/i.test(path)) {
+      response.headers.set('Referrer-Policy', 'no-referrer');
       response.headers.set('X-Robots-Tag', 'noindex, nofollow');
       response.headers.set('Cache-Control', 'private, no-store');
     }

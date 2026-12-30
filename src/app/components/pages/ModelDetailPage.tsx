@@ -225,6 +225,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
             <h2 className="text-2xl md:text-3xl text-[#2f2f2d] font-bold mb-5 md:mb-6">
               {t('detail_model_refs_title')}
             </h2>
+            <p className="mb-4 text-sm text-[#55524c]">{t('reviews_page_intro')}</p>
             <div className="grid md:grid-cols-2 gap-4 md:gap-6">
               {modelReferences.map((reference) => (
                 <ReferenceCard key={reference.id} reference={reference} compact />

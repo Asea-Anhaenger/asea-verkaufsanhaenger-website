@@ -42,9 +42,10 @@ export function ReferenzenTab() {
     setSavingId(id);
 
     try {
-      await updateReference(id, editState[id]);
+      const draft = editState[id];
+      await updateReference(id, { ...draft, sichtbar: draft.publicConsent === true && draft.sichtbar });
       cancelEdit(id);
-      toast.success('Gespeichert - Änderungen sind jetzt live', { duration: 2000 });
+      toast.success('Bewertung gespeichert', { duration: 2000 });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Speichern fehlgeschlagen';
       toast.error(message);
@@ -98,8 +99,8 @@ export function ReferenzenTab() {
         beschreibung: '',
         bildUrl: '',
         rating: null,
-        publicConsent: true,
-        sichtbar: true,
+        publicConsent: false,
+        sichtbar: false,
         status: 'approved',
         kontaktEmail: '',
         kontaktTelefon: '',
@@ -112,6 +113,14 @@ export function ReferenzenTab() {
       setIsCreating(false);
     }
   };
+
+  const publicationConsent = (id: number) => (
+    <label className="flex items-start gap-2 text-xs text-gray-700">
+      <input type="checkbox" checked={editState[id]?.publicConsent === true}
+        onChange={(event) => handleEditChange(id, 'publicConsent', event.target.checked)} />
+      Einwilligung zur Veröffentlichung einschließlich etwaiger Fotos liegt vor.
+    </label>
+  );
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto">
@@ -267,12 +276,13 @@ export function ReferenzenTab() {
                     </div>
                   )}
 
+                  {isEditing && publicationConsent(ref.id)}
                   <div className="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2">
                     <span className="text-xs font-medium text-gray-500">Auf Website sichtbar</span>
                     <Switch
                       checked={ref.sichtbar}
                       onCheckedChange={(val) => handleToggleSichtbar(ref.id, val)}
-                      disabled={isEditing || savingId === ref.id}
+                      disabled={!ref.publicConsent || isEditing || savingId === ref.id}
                     />
                   </div>
 
@@ -447,10 +457,11 @@ export function ReferenzenTab() {
                       )}
                     </td>
                     <td className="px-4 py-2.5">
+                      {isEditing && publicationConsent(ref.id)}
                       <Switch
                         checked={ref.sichtbar}
                         onCheckedChange={(val) => handleToggleSichtbar(ref.id, val)}
-                        disabled={isEditing || savingId === ref.id}
+                        disabled={!ref.publicConsent || isEditing || savingId === ref.id}
                       />
                     </td>
                     <td className="px-4 py-2.5">

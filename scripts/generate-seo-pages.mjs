@@ -105,7 +105,7 @@ function structuredData(page, lang, canonicalUrl, title, description) {
   const websiteId = `${siteOrigin}/#website`;
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: `${siteOrigin}/`, name: 'ASEA Verkaufsanhänger', alternateName: ['ASEA', 'asea-anhaenger.com'], publisher: { '@id': organizationId }, inLanguage: languageCodes[lang] },
-    { '@type': ['Organization', 'LocalBusiness'], '@id': organizationId, name: 'ASEA Verkaufsanhänger', url: `${siteOrigin}/`, logo: `${siteOrigin}/android-chrome-512x512.png`, image: ogImage, telephone: '+43 664 410 5 007', email: 'office@verkaufsanhaenger-asea.at', address: { '@type': 'PostalAddress', streetAddress: 'Lahrndorf 34', postalCode: '4240', addressLocality: 'Waldburg', addressCountry: 'AT' }, openingHours: ['Mo-Sa 10:00-18:00'] },
+    { '@type': ['Organization', 'LocalBusiness'], '@id': organizationId, name: 'ASEA Verkaufsanhänger', url: `${siteOrigin}/`, logo: `${siteOrigin}/android-chrome-512x512.png`, image: ogImage, telephone: '+43 664 410 5 007', email: 'asea.verwaltung@gmail.com', address: { '@type': 'PostalAddress', streetAddress: 'Lahrndorf 34', postalCode: '4240', addressLocality: 'Waldburg', addressCountry: 'AT' }, openingHours: ['Mo-Sa 10:00-18:00'] },
     { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: title, description, inLanguage: languageCodes[lang], isPartOf: { '@id': websiteId }, about: { '@id': organizationId } },
   ];
   if (page !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: navLabels[lang][0], item: `${siteOrigin}${localizedPath('home', lang)}` }, { '@type': 'ListItem', position: 2, name: pages[lang][page][2], item: canonicalUrl }] });

@@ -48,7 +48,6 @@ export interface NextReminder {
 
 const ALLOWED_PERMISSION_STATUSES: FollowUpPermissionStatus[] = [
   'consented',
-  'existing_customer_permitted',
 ];
 
 const REMINDER_MONTHS: Record<ReminderStage, number> = {

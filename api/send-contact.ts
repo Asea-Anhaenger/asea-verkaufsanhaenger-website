@@ -103,6 +103,13 @@ function emailShell(title: string, body: string) {
           <tr><td style="padding:28px 32px 12px;font-size:25px;font-weight:700;letter-spacing:4px">ASEA</td></tr>
           <tr><td style="padding:0 32px"><div style="height:1px;background:#9b7545"></div></td></tr>
           <tr><td style="padding:28px 32px 34px"><h1 style="margin:0 0 18px;font-size:21px">${title}</h1>${body}</td></tr>
+          <tr><td style="padding:0 32px 28px;color:#565650;font-size:13px;line-height:1.55">
+            Alfred Erwin Gaffal | Verkaufsanhänger ASEA<br>
+            Lahrndorf 34, 4240 Waldburg, Österreich<br>
+            <a href="mailto:asea.verwaltung@gmail.com" style="color:inherit">asea.verwaltung@gmail.com</a><br>
+            <a href="https://asea-anhaenger.com/impressum" style="color:inherit">Impressum</a> |
+            <a href="https://asea-anhaenger.com/datenschutz" style="color:inherit">Datenschutz</a>
+          </td></tr>
         </table>
       </td></tr>
     </table>
@@ -136,7 +143,7 @@ export function buildContactEmails(request: ContactEmailRequest, internalRecipie
         <p style="line-height:1.6">Ihre Anfrage ist bei uns eingegangen. Wir melden uns so bald wie möglich persönlich bei Ihnen.</p>
         <p style="line-height:1.6"><strong>Ihr Betreff:</strong> ${subject}</p>
         <p style="line-height:1.6;margin-bottom:0">Freundliche Grüße<br><strong>Ihr ASEA-Team</strong></p>`),
-      text: `Guten Tag ${request.name},\n\nvielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen und wir melden uns so bald wie möglich persönlich bei Ihnen.\n\nIhr Betreff: ${request.subject}\n\nFreundliche Grüße\nIhr ASEA-Team`,
+      text: `Guten Tag ${request.name},\n\nvielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen und wir melden uns so bald wie möglich persönlich bei Ihnen.\n\nIhr Betreff: ${request.subject}\n\nFreundliche Grüße\nIhr ASEA-Team\n\nAlfred Erwin Gaffal | Verkaufsanhänger ASEA\nLahrndorf 34, 4240 Waldburg, Österreich\nasea.verwaltung@gmail.com\nhttps://asea-anhaenger.com/impressum | https://asea-anhaenger.com/datenschutz`,
     },
   };
 }
@@ -194,7 +201,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const apiKey = getEnv('RESEND_API_KEY');
   const from = getEnv('CONTACT_FROM_EMAIL') || getEnv('CONFIGURATOR_FROM_EMAIL') || getEnv('FOLLOWUP_FROM_EMAIL');
-  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'office@verkaufsanhaenger-asea.at';
+  const replyTo = getEnv('FOLLOWUP_REPLY_TO_EMAIL') || 'asea.verwaltung@gmail.com';
   const internalRecipient = getEnv('CONTACT_INTERNAL_RECIPIENT') || getEnv('CONFIGURATOR_INTERNAL_RECIPIENT') || replyTo;
 
   if (!apiKey || !from || !internalRecipient) {

@@ -121,7 +121,7 @@ Nur fuer `service_role`. Markiert Reminder als `sent`, `failed` oder `skipped` u
 
 ## Cronjob und Server-Route
 
-Die Vercel-Route `api/customer-followups.ts` wird ueber `vercel.json` einmal taeglich ausgefuehrt:
+Der Cloudflare Worker ruft `api/customer-followups.ts` bei aktivierten Zeitplänen einmal täglich auf (UTC, `wrangler.jsonc`):
 
 ```text
 31 4 * * *
@@ -129,10 +129,10 @@ Die Vercel-Route `api/customer-followups.ts` wird ueber `vercel.json` einmal tae
 
 Ablauf:
 
-1. Vercel Cron ruft `/api/customer-followups` auf.
+1. Der Worker ruft intern `/api/customer-followups` auf.
 2. Die Route prueft `CRON_SECRET`.
 3. Faellige Reminder werden per RPC atomar beansprucht.
-4. Vor jedem Mailversand wird der Status erneut geprueft.
+4. Vor jedem Versand prüft der Worker den Status erneut. Er verlangt `consented`, Zeitpunkt, Quelle, Textversion und eine unveränderte Empfängeradresse. Der alte Bestandskundenstatus reicht nicht aus.
 5. Ein zufaelliger Bewertungs-Token und ein zufaelliger Abmelde-Token werden erzeugt und nur als Hash gespeichert.
 6. Der Bewertungsbutton zeigt auf `/bewertung?token=...`.
 7. Die Mail wird serverseitig ueber Resend gesendet.
@@ -144,9 +144,8 @@ Frontend:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
-- bestehende EmailJS-Variablen fuer Kontaktformular
 
-Server-only in Vercel:
+Nur in der Worker-Laufzeit:
 
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`
@@ -189,15 +188,13 @@ Die Regeln liegen in SQL fuer den Cron und in `src/app/lib/customerFollowup.ts` 
 
 ## E-Mail-Infrastruktur
 
-Das bestehende Kontaktformular verwendet weiter EmailJS.
-
-Automatische Bewertungs-Follow-ups verwenden serverseitig Resend, damit kein privater Mail-Key im Frontend landet. Der Resend-Key muss als serverseitiges Vercel Secret hinterlegt werden.
+Kontakt-, Konfigurator- und Bewertungsmails laufen über Resend. Den API-Key nur als Geheimnis im Cloudflare Worker hinterlegen.
 
 ### Resend-Testmodus
 
 Wenn `FOLLOWUP_FROM_EMAIL=onboarding@resend.dev` verwendet wird, gilt die Resend-Testeinschraenkung: Diese Absenderadresse darf nur an die E-Mail-Adresse senden, die zum Resend-Account gehoert. Fuer andere echte Empfaenger antwortet Resend typischerweise mit HTTP 403 und einem Hinweis auf die fehlende Domain-Verifizierung.
 
-Fuer echte Kundenmails muss spaeter eine ASEA-Domain in Resend verifiziert werden. Danach sollte `FOLLOWUP_FROM_EMAIL` auf eine Adresse dieser verifizierten Domain geaendert werden, z. B. `ASEA <office@verkaufsanhaenger-asea.at>`.
+Für den produktiven Versand eine in Resend verifizierte Domain verwenden, z. B. `ASEA <bewertung@asea-anhaenger.com>`.
 
 ### Fehlgeschlagenen Testversand erneut versuchen
 
@@ -216,7 +213,7 @@ Der sicherste Test laeuft ueber die normale Follow-up-Route, damit echte Bewertu
 1. Lege im Adminbereich einen Testkunden mit deiner eigenen E-Mail-Adresse an.
 2. Setze das Kaufdatum testweise mindestens zwei Monate in die Vergangenheit.
 3. Stelle sicher, dass die Follow-up-Erlaubnis dokumentiert ist und noch keine Bewertung vorhanden ist.
-4. Rufe die geschuetzte Vercel-Route einmal manuell auf:
+4. Rufe die geschützte Worker-Route einmal manuell auf:
 
 ```powershell
 $headers = @{ Authorization = "Bearer DEIN_CRON_SECRET" }

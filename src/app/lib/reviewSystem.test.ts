@@ -42,6 +42,7 @@ describe('central review system', () => {
     expect(isApprovedVisibleReference(pending)).toBe(false);
     expect(isApprovedVisibleReference(hidden)).toBe(false);
     expect(isApprovedVisibleReference(privateReview)).toBe(false);
+    expect(isApprovedVisibleReference({ ...baseReview, publicConsent: undefined })).toBe(false);
 
     expect(getLatestApprovedReferences([approved, pending, hidden, privateReview, oldReviewWithoutRating], 10).map((review) => review.id))
       .toEqual([5, 1]);

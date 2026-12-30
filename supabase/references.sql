@@ -13,7 +13,7 @@ create table if not exists public.customer_references (
   kontakt_email text not null default '',
   kontakt_telefon text not null default '',
   rating integer,
-  public_consent boolean not null default true,
+  public_consent boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -21,7 +21,8 @@ alter table public.customer_references add column if not exists status text not 
 alter table public.customer_references add column if not exists kontakt_email text not null default '';
 alter table public.customer_references add column if not exists kontakt_telefon text not null default '';
 alter table public.customer_references add column if not exists rating integer;
-alter table public.customer_references add column if not exists public_consent boolean not null default true;
+alter table public.customer_references add column if not exists public_consent boolean not null default false;
+alter table public.customer_references alter column public_consent set default false;
 alter table public.customer_references add column if not exists created_at timestamptz not null default now();
 
 do $$
@@ -154,11 +155,13 @@ on conflict (id) do update set
   allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "asea uploads public read" on storage.objects;
-create policy "asea uploads public read"
+-- Public object URLs still work; only admins need to list the bucket.
+drop policy if exists "asea uploads admin read" on storage.objects;
+create policy "asea uploads admin read"
 on storage.objects
 for select
-to anon, authenticated
-using (bucket_id = 'asea-uploads');
+to authenticated
+using (bucket_id = 'asea-uploads' and public.is_admin());
 
 drop policy if exists "asea uploads public reference insert" on storage.objects;
 create policy "asea uploads public reference insert"

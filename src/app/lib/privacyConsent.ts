@@ -1,57 +1,29 @@
-export interface PrivacyConsent {
-  necessary: true;
-  statistics: boolean;
-  googleServices: boolean;
-  updatedAt: string;
-}
-
 const STORAGE_KEY = 'asea-privacy-consent';
+const CHANGE_EVENT = 'asea-privacy-consent-change';
 
-export function getPrivacyConsent(): PrivacyConsent | null {
-  if (typeof window === 'undefined') return null;
-
+// A new decision is required after replacing the former combined analytics/maps prompt.
+export function hasGoogleServicesConsent() {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (!saved) return null;
-
-    const parsed = JSON.parse(saved) as Partial<PrivacyConsent>;
-
-    return {
-      necessary: true,
-      statistics: Boolean(parsed.statistics),
-      googleServices: Boolean(parsed.googleServices),
-      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
-    };
+    const choice = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null');
+    return choice?.version === 2 && choice.googleServices === true;
   } catch {
-    return null;
+    return false;
   }
 }
 
-export function savePrivacyConsent(statistics: boolean, googleServices = false): PrivacyConsent {
-  const consent: PrivacyConsent = {
-    necessary: true,
-    statistics,
-    googleServices,
-    updatedAt: new Date().toISOString(),
-  };
-
+export function saveGoogleServicesConsent(enabled: boolean) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
-    window.dispatchEvent(new Event('asea-privacy-consent-change'));
-  } catch {}
-
-  return consent;
-}
-
-export function hasStatisticsConsent() {
-  return getPrivacyConsent()?.statistics === true;
-}
-
-export function hasGoogleServicesConsent() {
-  return getPrivacyConsent()?.googleServices === true;
-}
-
-export function saveGoogleServicesConsent() {
-  const current = getPrivacyConsent();
-  return savePrivacyConsent(current?.statistics ?? false, true);
+    if (enabled) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2, googleServices: true, updatedAt: new Date().toISOString(),
+      }));
+    } else {
+      window.localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    // When storage is unavailable, still unload any active map on withdrawal.
+    if (enabled) return false;
+  }
+  window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: enabled }));
+  return true;
 }

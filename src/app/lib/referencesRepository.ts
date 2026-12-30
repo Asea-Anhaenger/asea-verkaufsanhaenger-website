@@ -18,7 +18,7 @@ type ReferenceRow = {
   created_at: string;
 };
 
-function toAdminReference(row: ReferenceRow): AdminReference {
+function toAdminReference(row: ReferenceRow, fromConsentFilteredView = false): AdminReference {
   return {
     id: row.id,
     kundenname: row.kundenname ?? '',
@@ -28,7 +28,7 @@ function toAdminReference(row: ReferenceRow): AdminReference {
     beschreibung: row.beschreibung ?? '',
     bildUrl: row.bild_url ?? '',
     rating: row.rating ?? null,
-    publicConsent: row.public_consent ?? true,
+    publicConsent: row.public_consent ?? fromConsentFilteredView,
     sichtbar: row.sichtbar,
     status: row.status ?? 'approved',
     kontaktEmail: row.kontakt_email ?? '',
@@ -83,7 +83,7 @@ export async function fetchReferencesFromSupabase(includePrivateFields = false):
     .order('id', { ascending: false });
 
   if (!publicResult.error) {
-    return (publicResult.data ?? []).map((row) => toAdminReference(row as unknown as ReferenceRow));
+    return (publicResult.data ?? []).map((row) => toAdminReference(row as unknown as ReferenceRow, true));
   }
 
   if (publicResult.error.code === '42703' || publicResult.error.code === 'PGRST204') {
@@ -93,7 +93,7 @@ export async function fetchReferencesFromSupabase(includePrivateFields = false):
       .order('id', { ascending: false });
 
     if (!legacyPublicResult.error) {
-      return (legacyPublicResult.data ?? []).map((row) => toAdminReference(row as unknown as ReferenceRow));
+      return (legacyPublicResult.data ?? []).map((row) => toAdminReference(row as unknown as ReferenceRow, true));
     }
   }
 
@@ -110,7 +110,8 @@ export async function fetchReferencesFromSupabase(includePrivateFields = false):
 
   const fallbackResult = await client
     .from('customer_references')
-    .select(publicColumns)
+    .select(`${publicColumns},public_consent`)
+    .eq('public_consent', true)
     .eq('status', 'approved')
     .eq('sichtbar', true)
     .order('id', { ascending: false });

@@ -4,7 +4,6 @@ import { useLanguage, type Lang } from '../../context/LanguageContext';
 type PrivacySection = {
   title: string;
   paragraphs: string[];
-  bullets?: string[];
 };
 
 type PrivacyCopy = {
@@ -14,6 +13,7 @@ type PrivacyCopy = {
   controllerIntro: string;
   phoneLabel: string;
   emailLabel: string;
+  objection: string;
   rightsTitle: string;
   rightsIntro: string;
   rights: string[];
@@ -30,6 +30,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
     controllerIntro: 'Verantwortlich für die Datenverarbeitung auf dieser Website ist:',
     phoneLabel: 'Telefon:',
     emailLabel: 'E-Mail:',
+    objection: 'Widerspruch und Widerruf: Schreiben Sie uns an die obige Adresse. Gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f DSGVO können Sie aus Gründen Ihrer besonderen Situation Widerspruch einlegen, gegen Direktwerbung jederzeit ohne Begründung. Einwilligungen sind jederzeit widerrufbar. Die Verarbeitung bis dahin bleibt rechtmäßig.',
     rightsTitle: 'Ihre Rechte',
     rightsIntro: 'Sie haben nach Maßgabe der DSGVO insbesondere folgende Rechte:',
     rights: [
@@ -43,76 +44,65 @@ const COPY: Record<Lang, PrivacyCopy> = {
     ],
     authority:
       'Sie können sich außerdem bei der Österreichischen Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, dsb@dsb.gv.at, beschweren.',
-    date: 'Stand: August 2026',
+    date: 'Stand: 30. Dezember 2026',
     sections: [
       {
-        title: 'Überblick',
+        title: 'Website und Sicherheit',
         paragraphs: [
-          'Diese Erklärung beschreibt nur die Datenverarbeitungen, die nach dem aktuellen technischen Stand dieser Website tatsächlich vorgesehen sind.',
-          'Es werden keine Google-Analytics-, Meta-Pixel-, Google-Ads-, Newsletter-, Zahlungs- oder externen KI-Dienste eingebunden.',
+          "Cloudflare, Inc. liefert unsere Website aus und verarbeitet Formulare über Cloudflare Workers. Dazu gehören IP-Adresse, Zeitpunkt, aufgerufene URL samt Parametern, Browserdaten, Statuscode und bei Formularen der gesendete Inhalt. Zur Abwehr von Missbrauch begrenzen wir Formularaufrufe anhand der IP-Adresse.",
+          "Bei Abrufen von Modellen, Bildern oder Bewertungen erhält auch Supabase (Supabase Pte. Ltd.) technische Verbindungsdaten. Supabase stellt Datenbank, Dateispeicher und die Anmeldung für den Verwaltungsbereich bereit. Wir verarbeiten Zugriffsdaten, Anmeldekennung und Sitzungsdaten zum sicheren Betrieb, zur Fehlerbehebung und zum Schutz vor unbefugtem Zugriff (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },
       {
-        title: 'Hosting über Vercel',
+        title: 'Anfragen und 3D-Konfigurator',
         paragraphs: [
-          'Die Website wird über Vercel bereitgestellt. Beim Aufruf der Website verarbeitet Vercel technisch notwendige Zugriffsdaten wie IP-Adresse, angeforderte Adresse, Zeitpunkt, Statuscode und technische Request-Metadaten, damit die Website sicher und stabil ausgeliefert werden kann.',
-          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: unser berechtigtes Interesse an einer sicheren, schnellen und zuverlässigen Bereitstellung der Website. Eine Verarbeitung außerhalb der EU/des EWR kann je nach Vercel-Infrastruktur nicht ausgeschlossen werden. Der Betreiber muss sicherstellen, dass ein passender Auftragsverarbeitungsvertrag und geeignete Transfermechanismen bestehen.',
+          "Wir verwenden die von Ihnen per Formular, Telefon oder E-Mail mitgeteilten Daten für Ihre Anfrage und Rückfragen. Für Angebote und die Erfüllung Ihres Vertrags gilt Art. 6 Abs. 1 lit. b DSGVO. In anderen Fällen ist unser berechtigtes Interesse, Anliegen zu beantworten und den geschäftlichen Austausch zu dokumentieren (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Das Kontaktformular speichert Name, E-Mail, Betreff, Nachricht und gegebenenfalls Telefonnummer in Supabase. Im Konfigurator senden Sie Vor- und Nachnamen, E-Mail, optionalen Text und die Planung als PDF mit Ansichten und Ausstattung an ASEA. Die Planung ist unverbindlich. Ohne die Pflichtangaben ist das Absenden nicht möglich. Sie können uns auch telefonisch erreichen.",
+          "Resend (Plus Five Five, Inc.) versendet die interne Nachricht an unser Google-Postfach (Gmail) und die Bestätigung an Sie, bei Konfigurationen jeweils mit PDF. Resend verarbeitet dazu Adressen, Inhalte, Anhänge und Zustellinformationen. Für die E-Mail-Daten nennt Resend grundsätzlich 30 Tage. Das betrifft nicht die Kopien in den Postfächern.",
         ],
       },
       {
-        title: 'Supabase',
+        title: 'Kauf und freiwillige Bewertungsanfragen',
         paragraphs: [
-          'Diese Website nutzt Supabase für freigegebene Kundenbewertungen, neu eingereichte Bewertungen, Kontaktanfragen und den geschützten Admin-Login.',
-          'Bewertungseinreichungen können Name/Firma, Ort, Anhängermodell, Jahr, Beschreibung, Sternebewertung, E-Mail, Telefonnummer und optional ein hochgeladenes Bild enthalten. Neue Bewertungen werden zunächst nicht öffentlich angezeigt und erst nach Prüfung im Adminbereich freigegeben.',
-          'Rechtsgrundlagen sind je nach Verarbeitung Art. 6 Abs. 1 lit. b DSGVO für angefragte Leistungen, Art. 6 Abs. 1 lit. f DSGVO für Betrieb, Sicherheit und Adminverwaltung sowie Art. 6 Abs. 1 lit. a DSGVO für optionale Statistik. Der Betreiber muss die Supabase-Region, Auftragsverarbeitung, Unterauftragsverarbeiter und Löschfristen organisatorisch bestätigen.',
+          "Nach dem Kauf können wir Name, E-Mail, Kaufdatum, Produkt, Sprache und Notizen aus dem Verkauf in Supabase für die Vertragsabwicklung speichern (Art. 6 Abs. 1 lit. b DSGVO). Eine Website-Anfrage allein löst keine Bewertungsserie aus.",
+          "Nur mit dokumentierter Einwilligung senden wir über Resend bis zu drei Bewertungsanfragen, frühestens zwei, sechs und zwölf Monate nach dem Kauf (Art. 6 Abs. 1 lit. a DSGVO, § 174 TKG 2021). Sie können sich in jeder Nachricht abmelden oder uns schreiben. Ihre Entscheidung hat keinen Einfluss auf den Kauf.",
+          "Wir speichern Einwilligungsnachweis, Versandstatus, Abmeldung und Prüfwerte persönlicher Links. Wir gleichen Bewertungen über den Link oder die E-Mail-Adresse mit Käufen ab, um weitere Anfragen nach einer Zuordnung zu stoppen und Missbrauch zu vermeiden (Art. 6 Abs. 1 lit. f DSGVO). Bitte geben Sie persönliche Links nicht weiter.",
         ],
       },
       {
-        title: 'Kontaktformular, E-Mail und Telefon',
+        title: 'Bewertungen und Fotos',
         paragraphs: [
-          'Wenn Sie ASEA per Formular, E-Mail oder Telefon kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage und für mögliche Anschlussfragen verarbeitet. Name, E-Mail und Nachricht sind für eine Formularanfrage erforderlich; die Telefonnummer ist optional.',
-          'Das Kontaktformular speichert die Anfrage in Supabase, damit sie im geschützten Adminbereich bearbeitet und dokumentiert werden kann. Zusätzlich werden über Resend eine interne Benachrichtigung und eine Bestätigung an die angegebene Kunden-E-Mail ausgelöst.',
-          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche oder vertragliche Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO für die sachliche Bearbeitung eingehender Kommunikation. Die Daten werden nur so lange aufbewahrt, wie es für die Bearbeitung, Nachweise oder gesetzliche Pflichten erforderlich ist.',
+          "Wir prüfen freiwillige Rückmeldungen in Supabase und verwenden Ihre Kontaktdaten bei Rückfragen. Unser berechtigtes Interesse ist die Bearbeitung von Feedback und die Vermeidung von Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Ohne Pflichtangaben ist keine Einreichung möglich. Ihre Bewertung kann auch intern bleiben.",
+          "Nur mit Zustimmung und nach Freigabe zeigen wir Name oder Firma, Ort, Modell, Jahr, Sterne, Text und gegebenenfalls Fotos öffentlich im Internet (Art. 6 Abs. 1 lit. a DSGVO). Bei persönlichen Links stammen Name und Kaufangaben aus dem Kundendatensatz. E-Mail und Telefon sind nicht Teil der öffentlichen Bewertung.",
+          "Fotos werden mit gesonderter Zustimmung bereits bei der Dateiauswahl in den öffentlichen Supabase-Speicher übertragen. Wer die Datei-URL kennt, kann das Bild auch vor der Freigabe oder bei einem Abbruch abrufen. Verwenden Sie nur eigene Produktfotos ohne Personen, Kennzeichen oder Standortdaten. Für die Löschung bereits hochgeladener Bilder kontaktieren Sie uns bitte.",
         ],
       },
       {
-        title: 'Kundenreferenzen',
+        title: 'Speicher im Browser',
         paragraphs: [
-          'Über das Bewertungsformular können Kundenerfahrungen eingereicht werden. Diese Daten werden bei Supabase gespeichert und im Adminbereich geprüft.',
-          'Öffentlich angezeigt werden nur Bewertungen, die im Adminbereich freigegeben, sichtbar geschaltet und mit öffentlicher Zustimmung versehen wurden. Vor der Veröffentlichung von personenbezogenen Angaben, Bildern, Kennzeichen oder erkennbaren Personen muss der Betreiber die erforderlichen Rechte und Einwilligungen organisatorisch sicherstellen.',
+          "Wir speichern Ihre Sprachwahl (asea-lang) und die Kartenfreigabe (asea-privacy-consent) lokal bis zur Änderung oder Löschung. Der persönliche Bewertungsschlüssel (asea-customer-review-token) bleibt im Sitzungsspeicher des Tabs. Für angemeldete Administratoren speichert Supabase die Sitzung lokal bis zur Abmeldung, Ungültigkeit oder Löschung.",
+          "Diese Funktionen dienen der von Ihnen gewählten Darstellung, der Speicherung Ihrer Entscheidung und dem sicheren Zugriff (Art. 6 Abs. 1 lit. f DSGVO, § 165 Abs. 3 TKG 2021). Wenn Sie den Browserspeicher sperren, können Einstellungen und Anmeldungen verloren gehen.",
         ],
       },
       {
-        title: 'Kundenverwaltung und Bewertungs-Follow-up',
+        title: 'Google Maps und WhatsApp',
         paragraphs: [
-          'Nach einem tatsächlichen Verkauf kann ASEA Kundendaten wie Name, E-Mail-Adresse, Kaufdatum, gekauftes Produkt und interne Notizen im geschützten Adminbereich verwalten. Normale Kontaktformular-Absender werden dadurch nicht automatisch zu Kunden.',
-          'Wenn eine zulässige Versandberechtigung dokumentiert ist, kann das System zeitlich gestaffelte Zufriedenheits- und Bewertungsanfragen vorbereiten. Ohne dokumentierte Berechtigung, nach Widerspruch, nach vorhandener Bewertung oder nach manueller Deaktivierung werden keine automatischen Bewertungsmails versendet.',
-          'Zur internen Zuordnung kann die E-Mail-Adresse aus einer eingereichten Bewertung mit Kundendaten verglichen werden. Diese E-Mail-Adresse wird nicht öffentlich angezeigt und nicht in öffentlichen Ausgaben oder URLs verwendet.',
-          'Jede automatische Bewertungsanfrage enthält einen Abmeldelink mit zufälligem Token. In der Datenbank wird nur der Hash dieses Tokens gespeichert. Der Betreiber muss Rechtsgrundlage, Einwilligungstexte, Speicherdauer und eingesetzten E-Mail-Dienstleister organisatorisch prüfen und dokumentieren.',
+          "Die Standortkarte ist freiwillig. Erst nach Einwilligung erhält Google Ireland Limited Ihre IP-Adresse und Browserdaten und kann Cookies und andere Kennungen nutzen (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Unter „Datenschutzeinstellungen“ im Seitenfuß können Sie die Karte jederzeit deaktivieren. Bereits gesetzte Cookies können Sie im Browser löschen.",
+          "WhatsApp ist ein externer Link. Erst beim Öffnen stellen Sie eine Verbindung zu WhatsApp Ireland Limited her. Dort können Verbindungs- und Nutzungsdaten verarbeitet werden. Wenn Sie uns schreiben, erhalten wir Ihre Nummer, Profilangaben und Nachricht zur Bearbeitung Ihrer Anfrage. Alternativ stehen Telefon und E-Mail zur Verfügung.",
         ],
       },
       {
-        title: 'Statistik und lokaler Speicher',
+        title: 'Empfänger und Übermittlungen außerhalb des EWR',
         paragraphs: [
-          'Die Statistik ist optional. Sie startet erst, wenn Sie Statistik in den Datenschutzeinstellungen erlauben. Aktuell werden dafür Vercel Web Analytics für die allgemeine Auswertung von Seitenaufrufen und Vercel Speed Insights für technische Performance-Messwerte eingebunden.',
-        ],
-        bullets: [
-          'asea-lang: lokale Spracheinstellung im localStorage, technisch zweckmäßig, bis zur Änderung oder Löschung im Browser',
-          'asea-privacy-consent: gewählte Datenschutzeinstellung im localStorage, technisch erforderlich zur Speicherung Ihrer Entscheidung',
+          "Zugriff haben zuständige Mitarbeitende und die jeweils genannten Dienstleister sowie deren technische Unterauftragnehmer. Bei gesetzlichen Pflichten kommen Behörden und die Steuerberatung hinzu. Insbesondere bei Hosting, Support, E-Mail und Google-Diensten ist eine Verarbeitung außerhalb des EWR, etwa in den USA, möglich.",
+          "Für solche Übermittlungen kommen je nach Empfänger Angemessenheitsbeschlüsse der EU-Kommission (Art. 45 DSGVO, für die USA nur bei erfassten zertifizierten Unternehmen) oder EU-Standardvertragsklauseln mit erforderlichen ergänzenden Maßnahmen (Art. 46 DSGVO) in Betracht. Informationen und Kopien der jeweils einschlägigen Garantien erhalten Sie über den oben genannten Kontakt.",
         ],
       },
       {
-        title: 'Google Maps',
+        title: 'Wie lange bleiben Daten gespeichert?',
         paragraphs: [
-          'Google Maps wird auf dieser Website erst nach Ihrer Einwilligung geladen. Diese Einwilligung kann über „Alle akzeptieren" im Datenschutzbanner oder über den Button direkt im Kartenbereich erfolgen.',
-          'Beim Laden der Karte kann Google Ireland Limited personenbezogene Daten wie Ihre IP-Adresse und technische Zugriffsdaten verarbeiten; eine Übermittlung in die USA kann nicht ausgeschlossen werden. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO sowie § 165 TKG 2021.',
-        ],
-      },
-      {
-        title: 'Sicherheit und Verschlüsselung',
-        paragraphs: [
-          'Die Website wird über HTTPS ausgeliefert. Zusätzlich werden Eingaben im Frontend begrenzt und Formulare mit einem einfachen Honeypot-Feld gegen automatisierten Missbrauch geschützt, ohne zusätzliche Tracking-Dienste einzubinden.',
-          'Technische und organisatorische Maßnahmen werden laufend an den tatsächlichen Betrieb angepasst. Bestehende gesetzliche Dokumentations-, Lösch- und Nachweispflichten bleiben zu beachten.',
+          "Für technische Daten ist die Dauer der Fehler- und Missbrauchsklärung maßgeblich. Bei Anfragen zählt der Abschluss der Bearbeitung einschließlich absehbarer Rückfragen, bei Verträgen die Abwicklung einschließlich Gewährleistung. Bei Bewertungen zählt der Prüfzweck bzw. die Dauer der gewünschten Veröffentlichung bis zum Widerruf. Bereits verbreitete Kopien im Internet können außerhalb unserer Kontrolle liegen.",
+          "Erforderliche Nachweise bleiben für die Dauer einschlägiger Verjährungsfristen oder laufender Verfahren erhalten, Sperrvermerke solange nötig, um eine erneute Zusendung zu verhindern. Steuerlich relevante Unterlagen sind in der Regel sieben Jahre ab Ende des betreffenden Kalenderjahres aufzubewahren (§ 132 BAO, Art. 6 Abs. 1 lit. c DSGVO). Es gibt keine ausschließlich automatisierte Entscheidung mit rechtlicher oder ähnlich erheblicher Wirkung.",
         ],
       },
     ],
@@ -124,6 +114,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
     controllerIntro: 'The controller responsible for data processing on this website is:',
     phoneLabel: 'Phone:',
     emailLabel: 'Email:',
+    objection: 'Objection and withdrawal: Contact us at the address above. You can object to processing under Art. 6(1)(f) GDPR on grounds relating to your particular situation, and to direct marketing at any time without giving reasons. You may withdraw consent at any time without affecting the lawfulness of earlier processing.',
     rightsTitle: 'Your Rights',
     rightsIntro: 'Under the GDPR, you have in particular the following rights:',
     rights: [
@@ -137,76 +128,65 @@ const COPY: Record<Lang, PrivacyCopy> = {
     ],
     authority:
       'You may also lodge a complaint with the Austrian Data Protection Authority, Barichgasse 40-42, 1030 Vienna, dsb@dsb.gv.at.',
-    date: 'Last updated: August 2026',
+    date: 'Last updated: 30 December 2026',
     sections: [
       {
-        title: 'Overview',
+        title: 'Website and security',
         paragraphs: [
-          'This policy describes only the processing activities that are actually intended according to the current technical status of this website.',
-          'No Google Analytics, Meta Pixel, Google Ads, newsletter, payment or external AI services are embedded.',
+          "Cloudflare, Inc. serves our website and processes forms via Cloudflare Workers. This involves your IP address, time, requested URL including parameters, browser information, status code and any form content submitted. We limit form requests by IP address to prevent abuse.",
+          "Supabase (Supabase Pte. Ltd.) also receives connection data when models, images or reviews are retrieved. It provides our database, file storage and administrator sign-in. We process access data, login identifiers and session data for secure operation, troubleshooting and protection against unauthorised access (Art. 6(1)(f) GDPR).",
         ],
       },
       {
-        title: 'Hosting via Vercel',
+        title: 'Enquiries and 3D configurator',
         paragraphs: [
-          'The website is provided through Vercel. When the website is accessed, Vercel processes technically necessary access data such as IP address, requested address, time, status code and technical request metadata so that the website can be delivered securely and reliably.',
-          'The legal basis is Art. 6(1)(f) GDPR: our legitimate interest in secure, fast and reliable website delivery. Processing outside the EU/EEA cannot be excluded depending on Vercel infrastructure. The operator must ensure that a suitable data processing agreement and transfer mechanisms are in place.',
+          "We use information you give us by form, phone or email to handle your enquiry and follow up. Quotations you request and performance of your contract are based on Art. 6(1)(b) GDPR. Otherwise our legitimate interest is to answer requests and document business communications (Art. 6(1)(f) GDPR).",
+          "The contact form stores your name, email, subject, message and optional phone number in Supabase. The configurator sends ASEA your first and last names, email, optional message and a PDF of your design including views and equipment. Your enquiry is non-binding. Required fields are needed to submit the form. You can also call us.",
+          "Resend (Plus Five Five, Inc.) delivers the internal notification to our Google mailbox (Gmail) and the confirmation to you. Both include the PDF for configurator requests. Resend processes addresses, content, attachments and delivery data and reports a standard email data retention period of 30 days. This does not apply to mailbox copies.",
         ],
       },
       {
-        title: 'Supabase',
+        title: 'Purchases and optional review requests',
         paragraphs: [
-          'This website uses Supabase for approved customer reviews, newly submitted reviews, contact requests and protected admin login.',
-          'Review submissions may contain name/company, place, trailer model, year, description, star rating, email address, phone number and optionally an uploaded image. New reviews are initially not public and are only published after review in the admin area.',
-          'Depending on the processing activity, the legal bases are Art. 6(1)(b) GDPR for requested services, Art. 6(1)(f) GDPR for operation, security and admin management, and Art. 6(1)(a) GDPR for optional statistics. The operator must confirm the Supabase region, data processing agreement, subprocessors and retention periods organisationally.',
+          "After a purchase we may store your name, email, purchase date, product, language and sales notes in Supabase to perform the contract (Art. 6(1)(b) GDPR). A website enquiry alone does not start review requests.",
+          "Only with documented consent do we send up to three requests via Resend, no earlier than two, six and twelve months after purchase (Art. 6(1)(a) GDPR, § 174 Austrian TKG 2021). Unsubscribe in any message or contact us. Your choice does not affect the purchase.",
+          "We store consent records, delivery status, opt-outs and hashes of personal link tokens. We match reviews to purchases using the link or email address to stop further requests after a match and prevent abuse (Art. 6(1)(f) GDPR). Please do not share personal links.",
         ],
       },
       {
-        title: 'Contact Form, Email and Phone',
+        title: 'Reviews and photos',
         paragraphs: [
-          'If you contact ASEA by form, email or phone, your details are processed to handle the request and possible follow-up questions. Name, email and message are required for a form enquiry; the phone number is optional.',
-          'The contact form stores the enquiry in Supabase so that it can be processed and documented in the protected admin area. In addition, Resend sends an internal notification and a confirmation to the customer email address provided.',
-          'The legal basis is Art. 6(1)(b) GDPR for pre-contractual or contractual enquiries, otherwise Art. 6(1)(f) GDPR for proper handling of incoming communication. Data is retained only as long as necessary for processing, evidence or statutory obligations.',
+          "We review voluntary feedback in Supabase and use your contact details for questions. Our legitimate interests are responding to feedback and preventing abuse (Art. 6(1)(f) GDPR). Required fields are needed for submission. Your feedback may remain private.",
+          "Only with consent and approval do we display your name or company, location, model, year, stars, text and optional photos publicly online (Art. 6(1)(a) GDPR). For personal links the name and purchase details come from the customer record. Email and phone fields are not published.",
+          "With separate consent, choosing a photo uploads it immediately to public Supabase storage. Anyone with the file URL can access it before approval or if you abandon the form. Use only your own product photos without people, licence plates or location data. Please contact us to delete uploaded photos.",
         ],
       },
       {
-        title: 'Customer References',
+        title: 'Browser storage',
         paragraphs: [
-          'Customer experiences can be submitted via the review form. These data are stored in Supabase and reviewed in the admin area.',
-          'Only reviews approved, marked visible and covered by publication consent in the admin area are displayed publicly. Before publishing personal details, images, licence plates or recognisable persons, the operator must ensure the required rights and consents organisationally.',
+          "We store language choice (asea-lang) and map permission (asea-privacy-consent) locally until changed or cleared. The personal review token (asea-customer-review-token) stays in the tab’s session storage. Supabase stores administrator sessions locally until logout, invalidation or deletion.",
+          "These functions support your requested preferences, record your choice and secure access (Art. 6(1)(f) GDPR, § 165(3) TKG 2021). Blocking storage may prevent preferences and sign-ins from being retained.",
         ],
       },
       {
-        title: 'Customer Management and Review Follow-up',
+        title: 'Google Maps and WhatsApp',
         paragraphs: [
-          'After an actual sale, ASEA may manage customer data such as name, email address, purchase date, purchased product and internal notes in the protected admin area. Normal contact form senders are not automatically turned into customers.',
-          'If a lawful sending permission is documented, the system can prepare staged satisfaction and review requests. Without documented permission, after opt-out, after an existing review or after manual deactivation, no automatic review emails are sent.',
-          'For internal matching, the email address from a submitted review may be compared with customer data. This email address is not displayed publicly and is not used in public output or URLs.',
-          'Every automatic review request contains an unsubscribe link with a random token. Only the hash of this token is stored in the database. The operator must organisationally review and document the legal basis, consent texts, retention period and email service provider used.',
+          "The location map is optional. Only after consent does Google Ireland Limited receive your IP address and browser data and potentially use cookies and other identifiers (Art. 6(1)(a) GDPR, § 165(3) TKG 2021). Disable the map at any time using the privacy settings in the footer. Clear existing cookies in your browser.",
+          "WhatsApp is an external link. Opening it connects you to WhatsApp Ireland Limited, which may process connection and usage data. If you message us we receive your number, profile details and message to handle your enquiry. Phone and email are alternatives.",
         ],
       },
       {
-        title: 'Statistics and Local Storage',
+        title: 'Recipients and transfers outside the EEA',
         paragraphs: [
-          'Statistics are optional. They only start after you allow statistics in the privacy settings. Currently, Vercel Web Analytics is included for general page-view analysis and Vercel Speed Insights for technical performance metrics.',
-        ],
-        bullets: [
-          'asea-lang: local language preference in localStorage, technically useful, until changed or deleted in the browser',
-          'asea-privacy-consent: selected privacy setting in localStorage, technically necessary to store your choice',
+          "Access is limited to responsible staff, the providers described above and their technical subprocessors. Legal obligations may require disclosure to authorities and tax advisers. Hosting, support, email and Google services in particular may involve processing outside the EEA, including the US.",
+          "Depending on the recipient, transfers may rely on a European Commission adequacy decision (Art. 45 GDPR, in the US only for covered certified organisations) or EU standard contractual clauses with necessary supplementary measures (Art. 46 GDPR). Contact us above for details and copies of applicable safeguards.",
         ],
       },
       {
-        title: 'Google Maps',
+        title: 'How long do we keep data?',
         paragraphs: [
-          'Google Maps is loaded on this website only after your consent. Consent can be given via “Accept all" in the privacy banner or via the button directly in the map area.',
-          'When the map is loaded, Google Ireland Limited may process personal data such as your IP address and technical access data; transfer to the USA cannot be excluded. The legal basis is your consent under Art. 6(1)(a) GDPR and § 165 Austrian Telecommunications Act 2021.',
-        ],
-      },
-      {
-        title: 'Security and Encryption',
-        paragraphs: [
-          'The website is delivered via HTTPS. Inputs are also limited in the frontend and forms are protected by a simple honeypot field against automated misuse without adding additional tracking services.',
-          'Technical and organisational measures are adapted to actual operation on an ongoing basis. Existing statutory documentation, deletion and evidence obligations remain to be observed.',
+          "Technical data is needed for diagnosing errors and abuse. Enquiry retention depends on completion of processing including foreseeable follow-up, and contract retention on performance including warranty obligations. Reviews are kept for assessment or the requested publication until withdrawal. Copies already shared online may be outside our control.",
+          "We retain necessary evidence during applicable limitation periods or ongoing proceedings and suppression records as needed to prevent further mailings. Tax records generally have to be kept for seven years from the end of the relevant calendar year (§ 132 BAO, Art. 6(1)(c) GDPR). We do not make solely automated decisions with legal or similarly significant effects.",
         ],
       },
     ],
@@ -218,6 +198,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
     controllerIntro: 'Za spracúvanie údajov na tejto webovej stránke zodpovedá:',
     phoneLabel: 'Telefón:',
     emailLabel: 'E-mail:',
+    objection: 'Námietka a odvolanie súhlasu: Napíšte nám na uvedenú adresu. Proti spracúvaniu podľa čl. 6 ods. 1 písm. f GDPR môžete namietať z dôvodov svojej konkrétnej situácie, proti priamemu marketingu kedykoľvek bez dôvodu. Súhlas môžete kedykoľvek odvolať bez vplyvu na zákonnosť predchádzajúceho spracúvania.',
     rightsTitle: 'Vaše práva',
     rightsIntro: 'Podľa GDPR máte najmä tieto práva:',
     rights: [
@@ -231,76 +212,65 @@ const COPY: Record<Lang, PrivacyCopy> = {
     ],
     authority:
       'Sťažnosť môžete podať aj rakúskemu úradu pre ochranu údajov: Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Viedeň, dsb@dsb.gv.at.',
-    date: 'Stav: august 2026',
+    date: 'Stav: 30. decembra 2026',
     sections: [
       {
-        title: 'Prehľad',
+        title: 'Webová stránka a bezpečnosť',
         paragraphs: [
-          'Tieto zásady opisujú iba spracúvania, ktoré sú podľa aktuálneho technického stavu tejto webovej stránky skutočne plánované.',
-          'Nie sú vložené služby Google Analytics, Meta Pixel, Google Ads, newsletter, platobné služby ani externé služby umelej inteligencie.',
+          "Cloudflare, Inc. zabezpečuje prevádzku webu a spracúva formuláre cez Cloudflare Workers. Spracúva IP adresu, čas, URL vrátane parametrov, údaje prehliadača, stavový kód a odoslaný obsah. Počet požiadaviek obmedzujeme podľa IP adresy, aby sme zabránili zneužitiu.",
+          "Pri načítaní modelov, obrázkov a hodnotení dostáva údaje o spojení aj Supabase (Supabase Pte. Ltd.). Poskytuje databázu, úložisko a prihlasovanie správcov. Prístupové údaje, identifikátory a údaje relácie slúžia na bezpečnú prevádzku, riešenie chýb a ochranu pred neoprávneným prístupom (čl. 6 ods. 1 písm. f GDPR).",
         ],
       },
       {
-        title: 'Hosting cez Vercel',
+        title: 'Dopyty a 3D konfigurátor',
         paragraphs: [
-          'Webová stránka je poskytovaná cez Vercel. Pri otvorení stránky Vercel spracúva technicky potrebné prístupové údaje, napríklad IP adresu, požadovanú adresu, čas, stavový kód a technické metadáta požiadavky, aby mohla byť stránka doručená bezpečne a spoľahlivo.',
-          'Právnym základom je čl. 6 ods. 1 písm. f GDPR: náš oprávnený záujem na bezpečnom, rýchlom a spoľahlivom poskytovaní webovej stránky. V závislosti od infraštruktúry Vercel nemožno vylúčiť spracúvanie mimo EÚ/EHP. Prevádzkovateľ musí zabezpečiť vhodnú zmluvu o spracúvaní údajov a mechanizmy prenosu.',
+          "Údaje z formulára, telefonátu alebo e-mailu používame na vybavenie dopytu a súvisiacich otázok. Ponuky na vašu žiadosť a plnenie vašej zmluvy vychádzajú z čl. 6 ods. 1 písm. b GDPR. Inak máme oprávnený záujem odpovedať a dokumentovať obchodnú komunikáciu (čl. 6 ods. 1 písm. f GDPR).",
+          "Kontaktný formulár uloží do Supabase meno, e-mail, predmet, správu a prípadne telefón. Konfigurátor odošle spoločnosti ASEA meno, priezvisko, e-mail, voliteľnú správu a návrh v PDF s pohľadmi a vybavením. Dopyt je nezáväzný. Bez povinných údajov nemožno formulár odoslať. Môžete nám aj zavolať.",
+          "Resend (Plus Five Five, Inc.) doručí správu do našej schránky Google (Gmail) a potvrdenie vám. Pri konfigurácii obe správy obsahujú PDF. Resend spracúva adresy, obsah, prílohy a údaje o doručení. Pre e-mailové údaje uvádza štandardnú lehotu 30 dní. Táto lehota sa netýka kópií v schránkach.",
         ],
       },
       {
-        title: 'Supabase',
+        title: 'Nákup a dobrovoľné žiadosti o hodnotenie',
         paragraphs: [
-          'Táto webová stránka používa Supabase pre schválené zákaznícke referencie, novo odoslané referencie, kontaktné požiadavky a chránené prihlásenie do administrácie.',
-          'Odoslané referencie môžu obsahovať meno/firmu, miesto, model prívesu, rok, popis, e-mail, telefónne číslo a voliteľne nahraný obrázok. Nové referencie nie sú najskôr verejné a zverejnia sa až po kontrole v administrácii.',
-          'Právnym základom je podľa typu spracúvania čl. 6 ods. 1 písm. b GDPR pre požadované služby, čl. 6 ods. 1 písm. f GDPR pre prevádzku, bezpečnosť a správu administrácie a čl. 6 ods. 1 písm. a GDPR pre voliteľné štatistiky. Prevádzkovateľ musí organizačne potvrdiť región Supabase, zmluvu o spracúvaní, subdodávateľov a lehoty uchovávania.',
+          "Po nákupe môžeme v Supabase uchovávať meno, e-mail, dátum nákupu, produkt, jazyk a poznámky z predaja na plnenie zmluvy (čl. 6 ods. 1 písm. b GDPR). Samotný dopyt nespúšťa žiadosti o hodnotenie.",
+          "Len so zdokumentovaným súhlasom posielame cez Resend najviac tri žiadosti, najskôr dva, šesť a dvanásť mesiacov po nákupe (čl. 6 ods. 1 písm. a GDPR, § 174 rakúskeho TKG 2021). Odhlásiť sa môžete v každej správe alebo priamo u nás. Rozhodnutie nemá vplyv na nákup.",
+          "Ukladáme doklad o súhlase, stav odoslania, odhlásenie a kontrolné hodnoty osobných odkazov. Hodnotenia priraďujeme k nákupom cez odkaz alebo e-mail, aby sme zastavili ďalšie žiadosti a zabránili zneužitiu (čl. 6 ods. 1 písm. f GDPR). Osobné odkazy nezdieľajte.",
         ],
       },
       {
-        title: 'Kontaktný formulár, e-mail a telefón',
+        title: 'Hodnotenia a fotografie',
         paragraphs: [
-          'Ak kontaktujete ASEA formulárom, e-mailom alebo telefonicky, vaše údaje sa spracúvajú na vybavenie požiadavky a prípadných doplňujúcich otázok. Meno, e-mail a správa sú pri formulári potrebné; telefónne číslo je voliteľné.',
-          'Kontaktný formulár ukladá požiadavku v Supabase, aby ju bolo možné spracovať a zdokumentovať v chránenom administračnom priestore. Resend zároveň odošle interné upozornenie a potvrdenie na uvedenú e-mailovú adresu zákazníka.',
-          'Právnym základom je čl. 6 ods. 1 písm. b GDPR pre predzmluvné alebo zmluvné požiadavky, inak čl. 6 ods. 1 písm. f GDPR pre vecné spracovanie prichádzajúcej komunikácie. Údaje sa uchovávajú len tak dlho, ako je potrebné na spracovanie, dôkazné účely alebo zákonné povinnosti.',
+          "Dobrovoľnú spätnú väzbu kontrolujeme v Supabase a pri otázkach použijeme vaše kontaktné údaje. Naším oprávneným záujmom je vybavenie spätnej väzby a prevencia zneužitia (čl. 6 ods. 1 písm. f GDPR). Povinné údaje sú potrebné na odoslanie. Hodnotenie môže zostať interné.",
+          "Meno alebo firmu, miesto, model, rok, hviezdičky, text a prípadné fotografie zverejníme na internete len so súhlasom a po schválení (čl. 6 ods. 1 písm. a GDPR). Pri osobnom odkaze preberáme meno a údaje o nákupe zo záznamu zákazníka. E-mail ani telefónne číslo nezverejňujeme.",
+          "So samostatným súhlasom sa fotografia pri výbere ihneď nahrá do verejného úložiska Supabase. Kto pozná URL súboru, má k nemu prístup aj pred schválením alebo po prerušení formulára. Použite iba vlastné fotky produktov bez osôb, evidenčných čísel a údajov o polohe. O vymazanie nahratých obrázkov nás požiadajte.",
         ],
       },
       {
-        title: 'Zákaznícke referencie',
+        title: 'Úložisko prehliadača',
         paragraphs: [
-          'Zákaznícke skúsenosti je možné odoslať cez referenčný formulár. Tieto údaje sa ukladajú v Supabase a kontrolujú sa v administrácii.',
-          'Verejne sa zobrazujú iba referencie schválené a označené ako viditeľné v administrácii. Pred zverejnením osobných údajov, obrázkov, evidenčných čísel alebo rozpoznateľných osôb musí prevádzkovateľ organizačne zabezpečiť potrebné práva a súhlasy.',
+          "Voľbu jazyka (asea-lang) a povolenie mapy (asea-privacy-consent) ukladáme lokálne do zmeny alebo vymazania. Osobný kľúč hodnotenia (asea-customer-review-token) zostáva v úložisku relácie karty. Supabase uchováva reláciu správcu lokálne do odhlásenia, zneplatnenia alebo vymazania.",
+          "Tieto funkcie zabezpečujú zvolené nastavenia, uchovanie rozhodnutia a bezpečný prístup (čl. 6 ods. 1 písm. f GDPR, § 165 ods. 3 TKG 2021). Blokovanie úložiska môže zabrániť uloženiu nastavení a prihlásenia.",
         ],
       },
       {
-        title: 'Správa zákazníkov a následné hodnotenia',
+        title: 'Google Maps a WhatsApp',
         paragraphs: [
-          'Po skutočnom predaji môže ASEA spravovať údaje zákazníka, napríklad meno, e-mailovú adresu, dátum nákupu, zakúpený produkt a interné poznámky v chránenom administračnom priestore. Odosielatelia bežného kontaktného formulára sa automaticky nestávajú zákazníkmi.',
-          'Ak je zdokumentované povolenie na odosielanie, systém môže pripraviť postupné otázky spokojnosti a žiadosti o hodnotenie. Bez zdokumentovaného povolenia, po odmietnutí, po existujúcom hodnotení alebo po manuálnej deaktivácii sa automatické e-maily s hodnotením neodosielajú.',
-          'Na interné priradenie sa môže e-mailová adresa z odoslaného hodnotenia porovnať s údajmi zákazníka. Táto e-mailová adresa sa verejne nezobrazuje a nepoužíva sa vo verejných výstupoch ani v URL.',
-          'Každá automatická žiadosť o hodnotenie obsahuje odhlasovací odkaz s náhodným tokenom. V databáze sa ukladá iba hash tohto tokenu. Prevádzkovateľ musí organizačne skontrolovať a zdokumentovať právny základ, texty súhlasu, dobu uchovávania a použitého e-mailového poskytovateľa.',
+          "Mapa je voliteľná. Až po súhlase získa Google Ireland Limited vašu IP adresu a údaje prehliadača a môže používať cookies a iné identifikátory (čl. 6 ods. 1 písm. a GDPR, § 165 ods. 3 TKG 2021). Mapu môžete vypnúť v nastaveniach ochrany údajov v päte stránky. Existujúce cookies môžete vymazať v prehliadači.",
+          "WhatsApp je externý odkaz. Až jeho otvorením sa spojíte s WhatsApp Ireland Limited, ktorá môže spracúvať údaje o spojení a používaní. Ak nám napíšete, na vybavenie dopytu dostaneme vaše číslo, profilové údaje a správu. Môžete použiť aj telefón alebo e-mail.",
         ],
       },
       {
-        title: 'Štatistika a lokálne úložisko',
+        title: 'Príjemcovia a prenosy mimo EHP',
         paragraphs: [
-          'Štatistiky sú voliteľné. Spustia sa až po vašom povolení v nastaveniach ochrany údajov. Aktuálne sa používa Vercel Web Analytics na všeobecnú analýzu zobrazení stránok a Vercel Speed Insights na technické metriky výkonu.',
-        ],
-        bullets: [
-          'asea-lang: lokálne nastavenie jazyka v localStorage, technicky účelné, do zmeny alebo vymazania v prehliadači',
-          'asea-privacy-consent: zvolené nastavenie ochrany údajov v localStorage, technicky potrebné na uloženie vášho rozhodnutia',
+          "Prístup majú poverení pracovníci, uvedení poskytovatelia služieb a ich technickí subdodávatelia. Zákonné povinnosti môžu vyžadovať poskytnutie údajov úradom a daňovým poradcom. Najmä hosting, podpora, e-mail a služby Google môžu zahŕňať spracúvanie mimo EHP, napríklad v USA.",
+          "Podľa príjemcu prichádza do úvahy rozhodnutie Európskej komisie o primeranosti (čl. 45 GDPR, v USA len pre zahrnuté certifikované organizácie) alebo štandardné zmluvné doložky EÚ s potrebnými doplnkovými opatreniami (čl. 46 GDPR). O informácie a kópie príslušných záruk požiadajte na uvedenom kontakte.",
         ],
       },
       {
-        title: 'Google Maps',
+        title: 'Ako dlho uchovávame údaje?',
         paragraphs: [
-          'Google Maps sa na tejto webovej stránke načíta až po vašom súhlase. Súhlas je možné udeliť cez „Prijať všetko" v banneri ochrany údajov alebo tlačidlom priamo v oblasti mapy.',
-          'Pri načítaní mapy môže Google Ireland Limited spracúvať osobné údaje, napríklad vašu IP adresu a technické prístupové údaje; prenos do USA nemožno vylúčiť. Právnym základom je váš súhlas podľa čl. 6 ods. 1 písm. a GDPR a § 165 rakúskeho TKG 2021.',
-        ],
-      },
-      {
-        title: 'Bezpečnosť a šifrovanie',
-        paragraphs: [
-          'Webová stránka sa doručuje cez HTTPS. Vstupy sú zároveň obmedzené vo frontende a formuláre sú chránené jednoduchým honeypot poľom proti automatizovanému zneužitiu bez pridania ďalších sledovacích služieb.',
-          'Technické a organizačné opatrenia sa priebežne prispôsobujú skutočnej prevádzke. Existujúce zákonné povinnosti dokumentácie, vymazania a dokazovania zostávajú zachované.',
+          "Pri technických údajoch rozhoduje čas potrebný na objasnenie chýb a zneužitia. Dopyty uchovávame do vybavenia vrátane predvídateľných otázok, zmluvné údaje do splnenia záväzkov vrátane zodpovednosti za vady. Hodnotenia uchovávame na kontrolu alebo počas zverejnenia do odvolania súhlasu. Kópie na internete môžu byť mimo našej kontroly.",
+          "Potrebné doklady uchovávame počas príslušných premlčacích lehôt alebo konaní a záznamy o odhlásení podľa potreby na zabránenie ďalším správam. Daňové doklady sa spravidla uchovávajú sedem rokov od konca príslušného kalendárneho roka (§ 132 BAO, čl. 6 ods. 1 písm. c GDPR). Neprijímame výlučne automatizované rozhodnutia s právnymi alebo podobne významnými účinkami.",
         ],
       },
     ],
@@ -311,7 +281,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
       <h2 className="text-xl md:text-2xl text-[#2f2f2d] mb-4 md:mb-6 pb-2 border-b border-[#dfd9cf]">{title}</h2>
-      <div className="space-y-4 text-[#77756f] leading-relaxed">{children}</div>
+      <div className="space-y-4 text-[#55524c] leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -326,7 +296,7 @@ export function PrivacyPage() {
         <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
           <div className="max-w-3xl">
             <h1 className="text-3xl md:text-4xl lg:text-6xl mb-4 md:mb-6 text-[#2f2f2d]">{copy.title}</h1>
-            <p className="text-base md:text-xl text-[#77756f] leading-relaxed">{copy.subtitle}</p>
+            <p className="text-base md:text-xl text-[#55524c] leading-relaxed">{copy.subtitle}</p>
           </div>
         </div>
       </section>
@@ -338,19 +308,19 @@ export function PrivacyPage() {
               <p>{copy.controllerIntro}</p>
               <div className="mt-3 p-4 bg-[#f8f7f3] rounded-lg border border-[#dfd9cf] space-y-1.5">
                 <p className="text-[#2f2f2d] font-medium">Verkaufsanhänger ASEA</p>
-                <p>Inhaber: Mst. Alfred Gaffal / Alfred Erwin Gaffal</p>
+                <p>Alfred Erwin Gaffal</p>
                 <p>Lahrndorf 34</p>
-                <p>4240 Waldburg, Österreich</p>
+                <p>4240 Waldburg, AT</p>
                 <p className="pt-2">
                   {copy.phoneLabel}{' '}
-                  <a href="tel:+436644105007" className="text-[#b08a57] hover:underline">
+                  <a href="tel:+436644105007" className="text-[#79582e] underline">
                     +43 664 410 5 007
                   </a>
                 </p>
                 <p>
                   {copy.emailLabel}{' '}
-                  <a href="mailto:office@verkaufsanhaenger-asea.at" className="text-[#b08a57] hover:underline">
-                    office@verkaufsanhaenger-asea.at
+                  <a href="mailto:asea.verwaltung@gmail.com" className="text-[#79582e] underline">
+                    asea.verwaltung@gmail.com
                   </a>
                 </p>
               </div>
@@ -361,28 +331,22 @@ export function PrivacyPage() {
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-                {section.bullets ? (
-                  <ul className="list-disc pl-5 space-y-2">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                ) : null}
               </Section>
             ))}
 
             <Section title={copy.rightsTitle}>
+              <p className="border-l-4 border-[#b08a57] pl-4 font-medium text-[#2f2f2d]">{copy.objection}</p>
               <p>{copy.rightsIntro}</p>
               <ul className="list-disc pl-5 space-y-2">
                 {copy.rights.map((right) => (
                   <li key={right}>{right}</li>
                 ))}
               </ul>
-              <p>{copy.authority}</p>
+              <p>{copy.authority} <a className="underline" href="https://dsb.gv.at/">dsb.gv.at</a></p>
             </Section>
 
             <div className="pt-6 border-t border-[#dfd9cf]">
-              <p className="text-sm text-[#77756f]/60">{copy.date}</p>
+              <p className="text-sm text-[#625f59]">{copy.date}</p>
             </div>
           </div>
         </div>

@@ -72,7 +72,8 @@ describe('customer follow-up security migration', () => {
   it('keeps SQL reminder filters null-safe like the admin fallback mapping', () => {
     expect(SQL).toContain("and coalesce(c.follow_up_enabled, true) = true");
     expect(SQL).toContain("and coalesce(c.follow_up_opt_out, false) = false");
-    expect(SQL).toContain("and coalesce(c.follow_up_permission_status, 'unknown') in ('consented', 'existing_customer_permitted')");
+    expect(SQL.match(/and c\.follow_up_permission_status = 'consented'/g)).toHaveLength(2);
+    expect(SQL.match(/and c\.follow_up_permission_captured_at is not null/g)).toHaveLength(2);
     expect(SQL).toContain("and coalesce(c.review_status, 'none') = 'none'");
     expect(SQL).toContain("and coalesce(c.twelve_month_email_status, 'pending') <> 'sent'");
     expect(SQL).toContain("coalesce(c.two_month_email_attempts, 0) + 1");
@@ -123,7 +124,7 @@ describe('customer follow-up security migration', () => {
   });
 
   it('keeps non-consented reviews out of public reference reads', () => {
-    expect(SQL).toContain('public_consent boolean not null default true');
+    expect(SQL).toContain('public_consent boolean not null default false');
     expect(SQL).toContain('status = \'approved\' and sichtbar = true and public_consent = true');
   });
 

@@ -63,9 +63,8 @@ const EMPTY_FORM: CustomerFormState = {
   followUpEnabled: true,
   followUpPermissionStatus: 'unknown',
   followUpPermissionSource: '',
-  followUpPermissionTextVersion: 'kunden-followup-v1',
-  followUpPermissionInformation:
-    'Kunde wurde über Zweck, freiwillige Bewertung, Widerruf und Abmeldelink informiert.',
+  followUpPermissionTextVersion: '',
+  followUpPermissionInformation: '',
   reviewStatus: 'none',
   manualReviewSource: 'other',
 };
@@ -92,12 +91,12 @@ const PERMISSION_OPTIONS: { value: FollowUpPermissionStatus; label: string; hint
   {
     value: 'consented',
     label: 'Einwilligung dokumentiert',
-    hint: 'Nur verwenden, wenn eine bewusste Einwilligung vorliegt.',
+    hint: 'Nur mit nachweisbarer freiwilliger Zustimmung zu bis zu drei Bewertungsmails nach 2, 6 und 12 Monaten. Widerruf jederzeit möglich.',
   },
   {
     value: 'existing_customer_permitted',
-    label: 'Bestandskunde zulässig dokumentiert',
-    hint: 'Nur verwenden, wenn der Betreiber die Zulässigkeit geprüft und dokumentiert hat.',
+    label: 'Bestandskunde ohne Einwilligung (kein Versand)',
+    hint: 'Dieser frühere Status berechtigt nicht mehr zum Versand.',
   },
   {
     value: 'revoked',
@@ -216,7 +215,7 @@ function toFormState(customer: Customer): CustomerFormState {
     followUpEnabled: customer.followUpEnabled,
     followUpPermissionStatus: customer.followUpPermissionStatus,
     followUpPermissionSource: customer.followUpPermissionSource,
-    followUpPermissionTextVersion: customer.followUpPermissionTextVersion || 'kunden-followup-v1',
+    followUpPermissionTextVersion: customer.followUpPermissionTextVersion || '',
     followUpPermissionInformation:
       customer.followUpPermissionInformation || EMPTY_FORM.followUpPermissionInformation,
     reviewStatus: customer.reviewStatus,
@@ -267,7 +266,8 @@ function validateForm(form: CustomerFormState) {
 function buildPayload(form: CustomerFormState, existing?: Customer | null): CustomerInput | CustomerUpdateInput {
   const permissionIsAllowed = hasAllowedFollowupPermission(form.followUpPermissionStatus);
   const permissionCapturedAt = permissionIsAllowed
-    ? existing?.followUpPermissionCapturedAt ?? new Date().toISOString()
+    ? (existing?.followUpPermissionStatus === 'consented' && existing.email === form.email
+        ? existing.followUpPermissionCapturedAt : null) ?? new Date().toISOString()
     : null;
 
   const payload: CustomerUpdateInput = {
@@ -356,7 +356,15 @@ export function KundenTab() {
   };
 
   const handleFormChange = <K extends keyof CustomerFormState>(field: K, value: CustomerFormState[K]) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev) => {
+      if (field === 'email' && prev.email !== value && prev.followUpPermissionStatus === 'consented') {
+        return {
+          ...prev, [field]: value, followUpPermissionStatus: 'unknown',
+          followUpPermissionSource: '', followUpPermissionTextVersion: '', followUpPermissionInformation: '',
+        };
+      }
+      return { ...prev, [field]: value };
+    });
     setFormError('');
     setDuplicateCustomer(null);
   };
@@ -757,7 +765,7 @@ export function KundenTab() {
                 className="mt-2 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#b08a57]"
               >
                 {PERMISSION_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>{option.label}</option>
+                  <option key={option.value} value={option.value} disabled={option.value === 'existing_customer_permitted'}>{option.label}</option>
                 ))}
               </select>
               <p className="mt-1 text-xs text-[#77756f]">

@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../context/LanguageContext";
+import { getLocalizedPath } from "../../../lib/siteRoutes";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useConfiguratorCopy } from "../copy";
@@ -21,6 +23,7 @@ const EMPTY_CUSTOMER: ConfigurationCustomer = {
 };
 
 export function ConfiguratorFinishModal({ open, onClose, onSubmit }: ConfiguratorFinishModalProps) {
+  const { lang, t } = useLanguage();
   const { text } = useConfiguratorCopy();
   const [customer, setCustomer] = useState<ConfigurationCustomer>(EMPTY_CUSTOMER);
   const [errors, setErrors] = useState<ConfigurationCustomerErrors>({});
@@ -131,6 +134,7 @@ export function ConfiguratorFinishModal({ open, onClose, onSubmit }: Configurato
               />
             </label>
 
+            <p className="text-sm leading-snug text-[#45433e]">{t('config_privacy')} <a href={getLocalizedPath('privacy', lang) ?? '/datenschutz'} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">{t('footer_privacy')}</a></p>
             {submitError ? <p className="asea-finish-submit-error" role="alert">{text("finishSendError")}</p> : null}
             {submitting ? <p className="asea-finish-progress" role="status">{text("finishCreating")}</p> : null}
 
